@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>vjs demo</title>
+  <!-- vjs:generated -->
+  <!-- 改 .vue 后重跑 xen vjs -->
+  <!-- importmap 必须排在第一个 module script 之前，且只能有一个 -->
+  <script type="importmap">
+  { "imports": { "vue": "./vue.runtime.esm-browser.js" } }
+  </script>
+  <link rel="stylesheet" href="./Branch.css">
+  <link rel="stylesheet" href="./HelloWorld.css">
+  <link rel="stylesheet" href="./Macro.css">
+  <link rel="stylesheet" href="./Todo.css">
+</head>
+<body>
+  <div id="branch"></div>
+  <div id="greet"></div>
+  <div id="helloWorld"></div>
+  <div id="macro"></div>
+  <div id="todo"></div>
+  <!-- 按加载顺序加 script 行，依赖交给浏览器自己加载 -->
+  <script type="module">
+    import { createApp } from 'vue'
+    import Branch from './Branch.js'
+    import Greet from './Greet.js'
+    import HelloWorld from './HelloWorld.js'
+    import Macro from './Macro.js'
+    import Todo from './Todo.js'
+    createApp(Branch).mount('#branch')
+    createApp(Greet).mount('#greet')
+    createApp(HelloWorld).mount('#helloWorld')
+    createApp(Macro, { label: "hello", count: 2 }).mount('#macro')
+    createApp(Todo).mount('#todo')
+  </script>
+</body>
+</html>

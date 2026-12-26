@@ -1,0 +1,18 @@
+{
+  "name": "x.skills",
+  "version": "1.0.0",
+  "description": "面向 AI 的 x-lang 文档 skills、可运行示例与实战项目集合",
+  "entry": "src/xskills.x",
+  "scripts": {
+    "skills": "src/xskills.x",
+    "xskills": "src/xskills.x",
+    "search": "src/xskills.x search",
+    "grep": "src/xskills.x search",
+    "list": "src/xskills.x list",
+    "show": "src/xskills.x show",
+    "check": "src/xskills.x check",
+    "stats": "src/xskills.x stats",
+    "find": "src/xskills.x find"
+  },
+  "deps": {}
+}

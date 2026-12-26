@@ -1,0 +1,9 @@
+{
+  "name": "vjs-demo",
+  "version": "0.1.0",
+  "entry": "src/vjscc.x",
+  "scripts": {
+    "vjs": "src/vjscc.x",
+    "selftest": "src/vjs_selftest.x"
+  }
+}

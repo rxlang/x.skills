@@ -1,0 +1,18 @@
+# example — 可运行示例集
+
+所有示例都是自包含的 `.x` 程序，用 `xen run <路径>` 直接运行，含确定性断言并以 `OK` 收尾。
+
+| 子目录 | 覆盖 | 数量 |
+|---|---|---|
+| [`language/`](language/) | 词法/字面量、运算符、控制流、match/switch、异常、with/defer、函数、闭包与推导式、生成器、装饰器、类、OOP 进阶、类型系统、容器、字符串与正则、反射、文件 I/O、元编程、并发、模块、ffi | 21 |
+| [`algorithms/`](algorithms/) | 排序、搜索、图、动态规划、字符串算法、数论、数据结构、回溯、位运算与几何、函数式 | 10 |
+| [`stdlib/`](stdlib/) | sys/os/path、math/random/statistics、json/csv/struct、hash/编码、time/datetime、函数式容器、sql、ast/tokenize/meta、peg/quote、框架层 | 10 |
+| [`native/`](native/) | 非标准库 fiso（pipe/fifo/shm+sem）、socket（pair/tcp/http）、openssl（hash/hmac/hkdf/pbkdf2/aes-gcm/x509） | 8 |
+
+运行前安装非标准库（仅 fiso / openssl / socket）：
+
+```sh
+xen add @rxlang/fiso @rxlang/openssl @rxlang/socket   # 逐个 add
+```
+
+bionic（Android/Termux）平台下 `fiso` 的 POSIX shm / mqueue 会抛 `OSError`，示例已做捕获跳过。

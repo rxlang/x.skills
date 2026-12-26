@@ -1,0 +1,11 @@
+.app { max-width: 640px; margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.app h2 { color: #58a6ff; margin: 0 0 8px; }
+.tools { margin-bottom: 8px; }
+.tools button { background: #21262d; color: #c9d1d9; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; margin-right: 4px; cursor: pointer; }
+.tools input { background: #0d1117; color: #c9d1d9; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+.app ul { color: #c9d1d9; }
+.app li { padding: 2px 0; }
+.app p { color: #8b949e; font-size: 13px; }
+.app b { display: block; color: #ffa657; margin-top: 8px; }
+.app.alt { background: #1c2128; }
+.app.alt h2 { color: #d2a8ff; }

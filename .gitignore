@@ -1,0 +1,13 @@
+# 编译与运行缓存
+_x_/
+build/
+.x/
+.x/module/
+.x/lock.json
+.x/cmds.json
+x.lock.json
+.xgit/
+# 临时产物
+*.tmp
+*.meta
+__pycache__/

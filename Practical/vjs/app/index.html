@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>vjs demo</title>
+  <!-- vjs:generated -->
+  <!-- 改 .vue 后重跑 xen vjs -->
+  <!-- importmap 必须排在第一个 module script 之前，且只能有一个 -->
+  <script type="importmap">
+  { "imports": { "vue": "./vue.runtime.esm-browser.js" } }
+  </script>
+  <link rel="stylesheet" href="./Counter.css">
+  <link rel="stylesheet" href="./Md.css">
+  <link rel="stylesheet" href="./Palette.css">
+</head>
+<body>
+  <div id="counter"></div>
+  <div id="md"></div>
+  <div id="palette"></div>
+  <!-- 按加载顺序加 script 行，依赖交给浏览器自己加载 -->
+  <script type="module">
+    import { createApp } from 'vue'
+    import Counter from './Counter.js'
+    import Md from './Md.js'
+    import Palette from './Palette.js'
+    createApp(Counter, { title: "vjs desk" }).mount('#counter')
+    createApp(Md).mount('#md')
+    createApp(Palette).mount('#palette')
+  </script>
+</body>
+</html>

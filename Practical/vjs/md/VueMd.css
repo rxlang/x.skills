@@ -1,0 +1,21 @@
+.wrap[data-v-0c0acfcb] { max-width: 720px; margin: 0 auto; padding: 16px; }
+.bar[data-v-0c0acfcb] { color: #58a6ff; font-size: 18px; margin: 0 0 8px; }
+.tools[data-v-0c0acfcb] { margin-bottom: 8px; }
+.tools[data-v-0c0acfcb] button[data-v-0c0acfcb] { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; padding: 4px 10px; margin-right: 4px; cursor: pointer; }
+.hint[data-v-0c0acfcb] { color: #8b949e; font-size: 12px; margin-left: 6px; }
+textarea[data-v-0c0acfcb] { width: 100%; height: 110px; box-sizing: border-box; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-family: monospace; font-size: 12px; }
+.md[data-v-0c0acfcb] { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-top: 10px; }
+.md[data-v-0c0acfcb] h1[data-v-0c0acfcb] { color: #79c0ff; font-size: 22px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.md[data-v-0c0acfcb] h2[data-v-0c0acfcb] { color: #79c0ff; font-size: 18px; }
+.md[data-v-0c0acfcb] h3[data-v-0c0acfcb] { color: #d2a8ff; font-size: 15px; }
+.md[data-v-0c0acfcb] p[data-v-0c0acfcb] { color: var(--fg); line-height: 1.6; margin: 8px 0; }
+.md[data-v-0c0acfcb] table[data-v-0c0acfcb] { border-collapse: collapse; width: 100%; margin: 10px 0; }
+.md[data-v-0c0acfcb] th[data-v-0c0acfcb] { background: var(--bg); color: #58a6ff; border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.md[data-v-0c0acfcb] td[data-v-0c0acfcb] { border: 1px solid var(--line); padding: 6px 10px; color: var(--fg); }
+.md[data-v-0c0acfcb] tbody[data-v-0c0acfcb] tr[data-v-0c0acfcb]:nth-child(even) { background: #1c2128; }
+.wrap[data-v-0c0acfcb] b[data-v-0c0acfcb] { display: block; color: #8b949e; font-size: 12px; margin-top: 8px; }
+.day[data-v-0c0acfcb] .bar[data-v-0c0acfcb] { color: #0969da; }
+.day[data-v-0c0acfcb] .md[data-v-0c0acfcb] { background: #ffffff; }
+:root { --bg: #0d1117; --card: #161b22; --fg: #c9d1d9; --line: #30363d; }
+body { background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; margin: 0; }
+.md-b { color: #ffa657; font-weight: 700; }

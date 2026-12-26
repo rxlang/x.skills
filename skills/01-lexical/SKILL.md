@@ -1,0 +1,30 @@
+# 01 词法、字面量与运算符
+
+## 何时使用
+写表达式、字面量、字符串处理、条件判断、链式比较、可选链。
+
+## 核心规则
+- 注释 `#` 到行尾；缩进块（无大括号）。
+- 数字：`0xFF` `0b1010` `0o77` `1_000_000` `3.14e-2`。**不支持 `1j` 复数字面量**。
+- 字符串：双/单引号、三引号 `"""..."""`、原始串 `r"..."`、插值 `f"..."` 与 `rf"..."`（均支持 `rf`/`fr`）。
+- 字符串 `len` / 下标 / 切片 / 迭代均按 **Unicode 码点**；`bytearray` / `bytes` 按字节。
+- 容器：`[1,2]` `(1,2)` `{"k":1}` `{1,2}`；`{**d1, **d2}` 字典展开（后者覆盖）。
+- 运算符：算术、位运算、链式比较（逐段短路、中间值只求值一次）、`in` / `is`。
+- `??` 空值合并：仅 `None` 取右值，`0` / `False` / `""` 都算有值，左非空时右侧不求值。
+- 可选链 `?.` `?[` `?(`：任一环节为 `None` 则整链短路返回 `None`。
+
+## 已知坑
+- `str` 没有 `.size()`，用 `len(s)`；`str.partition()` 返回 **tuple** 而非 list；`str.format` 用 `{0}` 位置占位。
+- 元组与列表之间**不支持大小比较**（`sorted` 对 tuple/list 列表需给 `key=` 或用标量键）。
+- `**kwargs` 可声明但不能在调用点用 `fn(*args, **kw)` 展开字典；转发用显式关键字。
+- 字节字面量 `b"abc"` 不可用，用 `bytearray("abc")` 或 `bytes` 对象。
+- `go` 是关键字，不能作为变量名/函数名。
+
+## 示例
+- [`example/language/01_lexical_literals.x`](../example/language/01_lexical_literals.x)
+- [`example/language/02_operators.x`](../example/language/02_operators.x)
+- [`example/language/14_collections.x`](../example/language/14_collections.x)
+- [`example/language/15_strings_regex.x`](../example/language/15_strings_regex.x)
+
+## 实战
+- [`Practical/vjs/src/vjs_util.x`](../Practical/vjs/src/vjs_util.x)（字符串/转义组合逻辑）

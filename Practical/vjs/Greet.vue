@@ -1,0 +1,8 @@
+<script setup>
+import { ref } from 'vue'
+const count = ref(0)
+function bump() { count.value = count.value + 1 }
+</script>
+<template>
+  <button @click="bump">clicked {{ count }}</button>
+</template>

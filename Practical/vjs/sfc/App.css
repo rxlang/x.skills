@@ -1,0 +1,11 @@
+.app[data-v-bcc7104f] { max-width: 640px; margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.app[data-v-bcc7104f] h2[data-v-bcc7104f] { color: #58a6ff; margin: 0 0 8px; }
+.tools[data-v-bcc7104f] { margin-bottom: 8px; }
+.tools[data-v-bcc7104f] button[data-v-bcc7104f] { background: #21262d; color: #c9d1d9; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; margin-right: 4px; cursor: pointer; }
+.tools[data-v-bcc7104f] input[data-v-bcc7104f] { background: #0d1117; color: #c9d1d9; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+.app[data-v-bcc7104f] ul[data-v-bcc7104f] { color: #c9d1d9; }
+.app[data-v-bcc7104f] li[data-v-bcc7104f] { padding: 2px 0; }
+.app[data-v-bcc7104f] p[data-v-bcc7104f] { color: #8b949e; font-size: 13px; }
+.app[data-v-bcc7104f] b[data-v-bcc7104f] { display: block; color: #ffa657; margin-top: 8px; }
+.app.alt[data-v-bcc7104f] { background: #1c2128; }
+.app.alt[data-v-bcc7104f] h2[data-v-bcc7104f] { color: #d2a8ff; }

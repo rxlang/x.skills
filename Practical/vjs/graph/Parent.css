@@ -1,0 +1,11 @@
+.app[data-v-6221383b] { max-width: 680px; margin: 0 auto; padding: 14px; }
+.app[data-v-6221383b] h2[data-v-6221383b] { color: #58a6ff; font-size: 18px; }
+.row[data-v-6221383b] { margin: 8px 0; }
+.row[data-v-6221383b] input[data-v-6221383b] { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; padding: 3px 6px; margin-right: 4px; }
+.app[data-v-6221383b] button[data-v-6221383b] { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; padding: 3px 8px; margin-right: 4px; cursor: pointer; }
+.app[data-v-6221383b] ul[data-v-6221383b] { color: #c9d1d9; }
+.app[data-v-6221383b] li[data-v-6221383b] { padding: 2px 0; }
+.app[data-v-6221383b] p[data-v-6221383b] { color: #8b949e; }
+.app[data-v-6221383b] > b[data-v-6221383b] { display: block; color: #ffa657; margin-top: 8px; }
+.app[data-v-6221383b] .child span { color: #79c0ff; }
+body { background: #0d1117; color: #c9d1d9; font-family: system-ui, sans-serif; margin: 0; }

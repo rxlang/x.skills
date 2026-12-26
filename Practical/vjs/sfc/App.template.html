@@ -1,0 +1,16 @@
+<div class="app" :class="{ alt: dark }">
+  <h2>{{ title }}</h2>
+  <div class="tools">
+    <button @click="toggle">切换配色</button>
+    <button @click="pick('en')">EN</button>
+    <button @click="pick('zh')">ZH</button>
+    <input v-model="note" placeholder="add item">
+    <button @click="add">add</button>
+  </div>
+  <ul>
+    <li v-for="(it, i) in items" :key="i">{{ it }}</li>
+  </ul>
+  <p v-if="note != ''">draft: {{ note }}</p>
+  <p v-else>no draft</p>
+  <b>{{ locale }} · {{ count }} parts · {{ dark ? 'alt' : 'normal' }}</b>
+</div>
