@@ -10,7 +10,7 @@
 - `switch / case`：历史形态，支持 `case 1, 2:` 与 `default:`。
 - `try / except / else / finally`：`except E`（类型变量）、`except (A, B)`、裸 `raise` 重抛、自定义异常类；异常对象常用 `e.type` / `e.args` / `e.message`。
 - `with expr as x:` 需要 `__enter__` / `__exit__`；`defer expr()` 在函数退出时按 **LIFO** 执行（正常返回、异常展开、生成器耗尽均触发）。
-- `del x` 删除局部绑定，之后再访问抛 `UnboundLocalError`；仅作用于函数局部。
+- `del x` 删除局部绑定，之后再访问抛 `UnboundLocalError`；仅作用于函数局部，不影响全局同名变量。
 
 ## 已知坑
 - `defer` 后直接跟表达式，**没有冒号**（`defer cleanup()`，不是 `defer: cleanup()`）。
@@ -22,6 +22,8 @@
 - [`example/language/04_match_switch.x`](../example/language/04_match_switch.x)
 - [`example/language/05_exceptions.x`](../example/language/05_exceptions.x)
 - [`example/language/06_with_defer.x`](../example/language/06_with_defer.x)
+- [`example/language/24_defer_lifo.x`](../example/language/24_defer_lifo.x)（defer LIFO：正常/异常/生成器）
+- [`example/language/26_del_unbound.x`](../example/language/26_del_unbound.x)（del + UnboundLocalError）
 
 ## 实战
 - [`Practical/vjs/src/vjs_template.x`](../Practical/vjs/src/vjs_template.x)（栈式解析 + match/case 分派 + defer 作用域清理）

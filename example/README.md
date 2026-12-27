@@ -4,10 +4,12 @@
 
 | 子目录 | 覆盖 | 数量 |
 |---|---|---|
-| [`language/`](language/) | 词法/字面量、运算符、控制流、match/switch、异常、with/defer、函数、闭包与推导式、生成器、装饰器、类、OOP 进阶、类型系统、容器、字符串与正则、反射、文件 I/O、元编程、并发、模块、ffi | 21 |
-| [`algorithms/`](algorithms/) | 排序、搜索、图、动态规划、字符串算法、数论、数据结构、回溯、位运算与几何、函数式 | 10 |
-| [`stdlib/`](stdlib/) | sys/os/path、math/random/statistics、json/csv/struct、hash/编码、time/datetime、函数式容器、sql、ast/tokenize/meta、peg/quote、框架层 | 10 |
+| [`language/`](language/) | 词法/字面量、运算符、控制流、match/switch、异常、with/defer、函数、闭包与推导式、生成器、装饰器、类、OOP 进阶、类型系统、容器、字符串与正则、反射、文件 I/O、元编程、并发、模块、ffi，以及类型别名编译期展开、nonlocal 跨类、defer LIFO、仅关键字参数与 lambda、del/UnboundLocalError、装箱反射 | 27 |
+| [`algorithms/`](algorithms/) | 排序、搜索、图、动态规划、字符串算法、数论、数据结构、回溯、位运算与几何、函数式、线段树、并查集/Kruskal、拓扑排序 | 13 |
+| [`stdlib/`](stdlib/) | sys/os/path、math/random/statistics、json/csv/struct、hash/编码、time/datetime、函数式容器、sql、ast/tokenize/meta、peg/quote、框架层、sql 事务、re/collections、datetime/uuid | 13 |
 | [`native/`](native/) | 非标准库 fiso（pipe/fifo/shm+sem）、socket（pair/tcp/http）、openssl（hash/hmac/hkdf/pbkdf2/aes-gcm/x509） | 8 |
+
+合计 **61 个**可运行示例。
 
 运行前安装非标准库（仅 fiso / openssl / socket）：
 

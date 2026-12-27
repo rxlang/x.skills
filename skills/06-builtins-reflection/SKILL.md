@@ -6,6 +6,8 @@
 ## 核心规则
 - 反射：`dir(obj)` `getattr(obj, name[, default])` `setattr` `hasattr` `isinstance` `issubclass`（支持类元组）`type(x)` `id(x)` `callable(x)`；模块本身可 `dir(mod)` / `getattr(mod, name)`。
 - 特殊属性：`__name__` `__file__`（主脚本 `__main__`）、`__class__` `__doc__` `__annotations__` `__methods__`（仅 concept/interface）`__ops__` `__match_args__`。
+- 自描述：`concept.__methods__` 返回概念方法名列表；`Class.__ops__` / 实例 `__ops__` 返回重载的 dunder 运算名（含内建标量隐式运算），装箱子类自定义运算优先于自动拆箱。
+- `isinstance(x, object)` 与 `issubclass(C, object)` 对根类 `object` 成立；`isinstance(Box(7), Integer)`、`issubclass(Box, Integer)` 沿继承链识别装箱子类；布尔与整数仍严格区分。
 - 内建：`print` `input` `len` `range` `enumerate` `zip` `sorted(iterable, key=)` `min` `max` `sum` `abs` `all` `any` `isinstance` `open` `compile` `exec` `eval` `locals` `globals` `go` `chan` `make` `Lock` `select` `defer`。
 - `exec` / `eval` 接受**代码对象**（需先 `compile(src, filename, mode)`）；`eval` 也接受源码字符串。
 - `str` / `list` / `dict` / `set` / `bytearray` 方法详见 `x-lang/docs/api/TYPES.md`；`len(str)` 按码点。
@@ -18,6 +20,7 @@
 ## 示例
 - [`example/language/16_reflection.x`](../example/language/16_reflection.x)
 - [`example/language/18_metaprogramming.x`](../example/language/18_metaprogramming.x)
+- [`example/language/27_boxing_reflection.x`](../example/language/27_boxing_reflection.x)（装箱自描述、object 根类）
 - [`example/stdlib/08_ast_tokenize_meta.x`](../example/stdlib/08_ast_tokenize_meta.x)
 
 ## 实战

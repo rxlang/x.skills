@@ -8,6 +8,10 @@
 | [`fiso-ipc/`](fiso-ipc/) | 两个独立 `xen` 进程经 FIFO 跨进程通信 + 共享内存/信号量 | `mkfifo` / `fifo_open` / `shm_*` / `sem_*` |
 | [`advanced-features/`](advanced-features/) | 反射驱动插件框架、PEG 四则运算求值器、quote+sourcemap 代码生成、buildgraph 增量 DAG | `dir`/`getattr`/`concept`/`__methods__`/`peg`/`quote`/`sourcemap`/`buildgraph` |
 | [`vjs/`](vjs/) | 用户自研 **Vue 3 SFC → JS 一对一编译器**，纯 x-lang（含 `src/` 模块与 `xen vjs` CLI） | 五张反射表、`match/case`、`defer`、`hashlib`、`re`、`sourcemap`、`x.json` scripts |
+| [`advanced-features/`](advanced-features/) 的 4 个独立案例 | 反射驱动插件框架、PEG 求值器、quote 代码生成、增量 DAG | `dir`/`getattr`/`concept`/`peg`/`quote`/`sourcemap`/`buildgraph` |
+| [`cases/`](cases/) | 12 个独立实战案例：配置管理、日志分析、CSV 报表、事件总线、状态机、并发流水线、LRU 缓存、表达式求值、增量 DAG、CLI 待办、HTTP JSON API、加密笔记 | 标准库 + `@rxlang/socket` + `@rxlang/openssl` |
+
+共 **12 个独立可运行的案例**（`cases/`）外加 4 大实战工程与 4 个高级特性案例。
 
 ## vjs 快速体验
 

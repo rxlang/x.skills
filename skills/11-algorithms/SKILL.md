@@ -14,5 +14,8 @@
 | [`example/algorithms/08_backtracking.x`](../example/algorithms/08_backtracking.x) | 全排列、子集、N 皇后 |
 | [`example/algorithms/09_bit_and_geometry.x`](../example/algorithms/09_bit_and_geometry.x) | 位运算、Andrew 凸包 |
 | [`example/algorithms/10_functional.x`](../example/algorithms/10_functional.x) | reduce、柯里化、组合、惰性管道 |
+| [`example/algorithms/11_segment_tree.x`](../example/algorithms/11_segment_tree.x) | 线段树区间求和与单点更新 |
+| [`example/algorithms/12_union_find.x`](../example/algorithms/12_union_find.x) | 并查集路径压缩 + Kruskal 最小生成树 |
+| [`example/algorithms/13_toposort.x`](../example/algorithms/13_toposort.x) | Kahn 拓扑排序与环检测 |
 
 写作约定：复合元素排序要传 `key=`；`go` 是关键字（DFS 内部函数不要叫 `go`）。

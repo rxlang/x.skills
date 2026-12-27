@@ -11,12 +11,13 @@
 - [04 面向对象：类、接口、concept、枚举、重载](skills/04-oop/SKILL.md)
 - [05 类型系统：注解、泛型、联合、别名与装箱](skills/05-types/SKILL.md)
 - [06 内建函数、反射与内建类型方法](skills/06-builtins-reflection/SKILL.md)
-- [07 标准库（35 模块，满血版）](skills/07-stdlib/SKILL.md)
+- [07 标准库（41 个内置模块名，满血版）](skills/07-stdlib/SKILL.md)
 - [08 并发：go / chan / select / Lock](skills/08-concurrency/SKILL.md)
 - [09 包、xen CLI、ABI2、.xe 与 registry](skills/09-packages-cli/SKILL.md)
 - [10 非标准库：仅 fiso / openssl / socket](skills/10-native-libs/SKILL.md)
 - [11 算法与数据结构示例](skills/11-algorithms/SKILL.md)
 - [12 实战目录导览](skills/12-practicals/SKILL.md)
+- [x.skills 索引](skills/INDEX.md)
 - [x.skills — 面向 AI 的 x-lang 文档 skills](skills/README.md)
 
 ## Example
@@ -31,6 +32,9 @@
 - `example/algorithms/08_backtracking.x`
 - `example/algorithms/09_bit_and_geometry.x`
 - `example/algorithms/10_functional.x`
+- `example/algorithms/11_segment_tree.x`
+- `example/algorithms/12_union_find.x`
+- `example/algorithms/13_toposort.x`
 - `example/language/01_lexical_literals.x`
 - `example/language/02_operators.x`
 - `example/language/03_control_flow.x`
@@ -52,6 +56,12 @@
 - `example/language/19_concurrency.x`
 - `example/language/20_modules_imports.x`
 - `example/language/21_ffi.x`
+- `example/language/22_type_alias_closure.x`
+- `example/language/23_nonlocal_scope.x`
+- `example/language/24_defer_lifo.x`
+- `example/language/25_kwonly_lambda.x`
+- `example/language/26_del_unbound.x`
+- `example/language/27_boxing_reflection.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`
@@ -70,6 +80,9 @@
 - `example/stdlib/08_ast_tokenize_meta.x`
 - `example/stdlib/09_peg_quote.x`
 - `example/stdlib/10_framework_layer.x`
+- `example/stdlib/11_sql_transactions.x`
+- `example/stdlib/12_re_collections.x`
+- `example/stdlib/13_datetime_uuid.x`
 
 ## Practical
 
@@ -79,6 +92,19 @@
 - `Practical/advanced-features/peg_calc.x`
 - `Practical/advanced-features/quote_codegen.x`
 - `Practical/advanced-features/reflection_plugin.x`
+- `Practical/cases/01_config_manager.x`
+- `Practical/cases/02_log_analyzer.x`
+- `Practical/cases/03_csv_report.x`
+- `Practical/cases/04_event_bus.x`
+- `Practical/cases/05_state_machine.x`
+- `Practical/cases/06_concurrent_pipeline.x`
+- `Practical/cases/07_lru_cache.x`
+- `Practical/cases/08_expression_eval.x`
+- `Practical/cases/09_task_pipeline.x`
+- `Practical/cases/10_cli_todo.x`
+- `Practical/cases/11_http_json_api.x`
+- `Practical/cases/12_secure_notes.x`
+- `Practical/cases/README.md`
 - `Practical/fiso-ipc/README.md`
 - `Practical/fiso-ipc/consumer.x`
 - `Practical/fiso-ipc/producer.x`

@@ -17,7 +17,6 @@ finally:
 p = "/tmp/x_skills_fiso_file.txt"
 with open(p, "w") as f:
     f.write("abcdef")
-fd = fiso.open if hasattr(fiso, "open") else None
 # fiso.fstat 需要原生 fd；用 pipe 演示 fstat
 r2, w2 = fiso.pipe2(fiso.O_CLOEXEC)
 try:

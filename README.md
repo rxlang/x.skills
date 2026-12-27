@@ -7,8 +7,8 @@
 | 目录 | 用途 |
 |---|---|
 | [`skills/`](skills/README.md) | 面向 AI 的分模块 skill 主体（00–12），引用 `example/` 与 `Practical/` |
-| [`example/`](example/README.md) | 语言特性（21）、算法（10）、标准库（10）、非标准库 fiso/openssl/socket（8），共 49 个可运行示例 |
-| [`Practical/`](Practical/README.md) | 实战工程：`socket-server`、`fiso-ipc`、`advanced-features`、`vjs` |
+| [`example/`](example/README.md) | 语言特性（27）、算法（13）、标准库（13）、非标准库 fiso/openssl/socket（8），共 61 个可运行示例 |
+| [`Practical/`](Practical/README.md) | 实战工程：`socket-server`、`fiso-ipc`、`advanced-features`、`vjs`，以及 `cases/` 12 个独立实战案例 |
 | [`src/`](src/) | xlang 编写的 CLI：全局搜索、目录导航、引用校验、索引生成、统计、运行示例 |
 | [`x.json`](x.json) | 标准 xlang 项目清单（`scripts` 注册 `xen skills` / `xen search` 等快捷指令） |
 | [`Makefile`](Makefile) | 可选把 CLI 编译成 `xen cmd` 全局注册指令（`make register`） |
