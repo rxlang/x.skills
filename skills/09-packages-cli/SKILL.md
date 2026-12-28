@@ -6,7 +6,8 @@
 ## 核心规则
 - `xen add @rxlang/<name>[@ver]`：从 registry 取版本详情，按当前平台选源（当前平台单平台包 → `platform=any` → 旧格式），校验 sha256 后安装到 `$X_HOME/module/<name>`；`--local` 装到 `.x/module`。
 - `xen install <file.xe>`：安装本地 `.xe`，对 C++ 扩展**硬校验**当前平台 `.so`；`xen pack build` / `xen pack . --single-platform=<arch>` 打单平台或多平台包。
-- `xen search` / `xen info` / `xen list` / `xen remove` / `xen publish` / `xen update`（自更新 bionic/glibc 二进制）/ `xen cmd register|list|remove`。
+- `xen search` / `xen info` / `xen list` / `xen remove` / `xen publish` / `xen update`（自更新 bionic/glibc 二进制）/ `xen cmd register|list|info|remove`。
+- **语言级全局指令**：脚本顶层写 `xen_cmd "name" "说明":` + 缩进块，运行该脚本即注册进 `$X_HOME/cmds.json`，任意目录 `xen <name>` 可派发，指令体拿到 `args` 与 `sys.argv`；派发时 `__name__` 为指令名（非 `"__main__"`）。与 C++ 扩展指令同表，可用内置 `cmd` 模块（`cmd.list/info/exists/remove/registry_path`）或 `xen cmd` 管理；扩展 ABI 3 的 `lax_command_*` 亦可访问。
 - **ABI 2**：C++ 扩展用 `XEN_EXPORT_FN(module, name)` 导出，`lax_extension_register` 注册；`.xe` 内按 `c++/<arch>/<name>.so` 存放，导出面由 `src/export.x` 提供。
 - `ffi.load(path)` 运行时 `dlopen` 任意 ABI2 `.so` 并返回模块对象；`ffi.loaded()` 列出已加载句柄；**禁止 `ffi.unload`** 以避免悬空函数指针。
 - 六平台：`x86_64 x86 aarch64 armv7 aarch64-bionic armv7-bionic`。`xen add` 若发现 urls 含平台化产物却无当前平台，会在下载前报错并列出可用平台。

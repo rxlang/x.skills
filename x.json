@@ -4,11 +4,10 @@
   "description": "面向 AI 的 x-lang 文档 skills、可运行示例与实战项目集合",
   "entry": "src/xskills.x",
   "scripts": {
+    "setup": "src/xs_cmd.x",
     "skills": "src/xskills.x",
     "xskills": "src/xskills.x",
-    "search": "src/xskills.x search",
     "grep": "src/xskills.x search",
-    "list": "src/xskills.x list",
     "show": "src/xskills.x show",
     "check": "src/xskills.x check",
     "stats": "src/xskills.x stats",

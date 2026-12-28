@@ -9,9 +9,8 @@
 | [`skills/`](skills/README.md) | 面向 AI 的分模块 skill 主体（00–12），引用 `example/` 与 `Practical/` |
 | [`example/`](example/README.md) | 语言特性（27）、算法（13）、标准库（13）、非标准库 fiso/openssl/socket（8），共 61 个可运行示例 |
 | [`Practical/`](Practical/README.md) | 实战工程：`socket-server`、`fiso-ipc`、`advanced-features`、`vjs`，以及 `cases/` 12 个独立实战案例 |
-| [`src/`](src/) | xlang 编写的 CLI：全局搜索、目录导航、引用校验、索引生成、统计、运行示例 |
-| [`x.json`](x.json) | 标准 xlang 项目清单（`scripts` 注册 `xen skills` / `xen search` 等快捷指令） |
-| [`Makefile`](Makefile) | 可选把 CLI 编译成 `xen cmd` 全局注册指令（`make register`） |
+| [`src/`](src/) | xlang 编写的 CLI：全局搜索、目录导航、引用校验、索引生成、统计、运行示例；`xs_cmd.x` 用原生 `xen_cmd` 注册全局指令 |
+| [`x.json`](x.json) | 标准 xlang 项目清单（`scripts` 提供 `xen setup` 及 `xen skills` / `xen search` 等快捷入口） |
 
 ## 快速开始
 
@@ -22,7 +21,7 @@ xen skills help
 # 2) 全局搜索（正则，默认忽略大小写）
 xen skills search "match/case"
 xen skills search "ffi" --in=example --ext=.x
-xen search "反射"                       # x.json scripts 快捷指令
+xen skills search "反射"                # 任意目录（xen_cmd 全局指令）
 
 # 3) 按主题读 skill 文档
 xen skills list skills
@@ -35,12 +34,13 @@ xen skills check
 xen skills run example/language/01_lexical_literals.x
 ```
 
-也可把 CLI 注册为真正的全局指令（从任意目录调用）：
+用 xlang 原生 `xen_cmd` 注册为真正的全局指令（无需 C++ 扩展，从任意目录调用）：
 
 ```sh
-make register
-export XSKILLS_HOME=/path/to/x.skills
-xen skills search "concept"
+xen setup                      # 在仓库目录执行，等价 xen run src/xs_cmd.x
+cd /tmp
+xen skills search "concept"    # 任意目录可用（另注册 show/check/stats/find）
+xen cmd list                   # 与 cmd 模块 / C++ 扩展指令同表管理
 ```
 
 ## 依赖

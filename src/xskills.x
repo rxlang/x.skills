@@ -1,6 +1,6 @@
 # xskills.x — x.skills 的 xlang CLI 入口（标准 xlang 项目）
-# 通过 x.json scripts 注册为全局指令：xen skills / xen search / xen list / xen show / xen check ...
-# 也可用 xen cmd register skills <so> 注册为 C++ 扩展全局指令（见 Makefile）。
+# 项目内通过 x.json scripts 派发；全局指令由 src/xs_cmd.x 的原生 xen_cmd 注册
+# （在仓库目录执行 `xen setup` 即可安装）。
 import os
 import sys
 import xs_core
@@ -27,7 +27,10 @@ USAGE = """x.skills CLI — 面向 AI 的 x-lang docs skills 导航与检索
   xen skills index                 # 生成 skills/INDEX.md
   xen skills run <example.x> [args]# 运行示例（转发 xen run）
 
-x.json 也注册了快捷指令：xen search / xen list / xen show / xen check / xen stats / xen find
+全局安装：在仓库目录执行 `xen setup`（即 xen run src/xs_cmd.x），
+用 xlang 原生 xen_cmd 注册 xen skills / show / check / stats / find，
+之后在任意目录都可直接调用；x.json scripts 同时提供项目内入口。
+（xen search / xen list 为 xen 内置命令，包检索与列表请用 xen skills search / list。）
 """
 
 def run_example(root, args):
