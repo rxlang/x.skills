@@ -10,6 +10,7 @@
 - 字符串 `len` / 下标 / 切片 / 迭代均按 **Unicode 码点**；`bytearray` / `bytes` 按字节。
 - 容器：`[1,2]` `(1,2)` `{"k":1}` `{1,2}`；`{**d1, **d2}` 字典展开（后者覆盖）。
 - 运算符：算术、位运算、链式比较（逐段短路、中间值只求值一次）、`in` / `is`。
+- 自增/自减：`++x` / `--x` / `x++` / `x--`（C 语义，前缀返回新值、后缀返回旧值），可作用于变量、属性、下标；`++` / `--` 是词法层独立运算符，`a + +b` 与 `a - -b` 无歧义。
 - `??` 空值合并：仅 `None` 取右值，`0` / `False` / `""` 都算有值，左非空时右侧不求值。
 - 可选链 `?.` `?[` `?(`：任一环节为 `None` 则整链短路返回 `None`。
 
@@ -23,6 +24,7 @@
 ## 示例
 - [`example/language/01_lexical_literals.x`](../example/language/01_lexical_literals.x)
 - [`example/language/02_operators.x`](../example/language/02_operators.x)
+- [`example/language/28_incdec.x`](../example/language/28_incdec.x)（++/-- 自增自减）
 - [`example/language/14_collections.x`](../example/language/14_collections.x)
 - [`example/language/15_strings_regex.x`](../example/language/15_strings_regex.x)
 

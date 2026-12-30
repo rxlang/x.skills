@@ -62,6 +62,7 @@
 - `example/language/25_kwonly_lambda.x`
 - `example/language/26_del_unbound.x`
 - `example/language/27_boxing_reflection.x`
+- `example/language/28_incdec.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`
@@ -83,6 +84,8 @@
 - `example/stdlib/11_sql_transactions.x`
 - `example/stdlib/12_re_collections.x`
 - `example/stdlib/13_datetime_uuid.x`
+- `example/stdlib/14_custom_downloader.x`
+- `example/stdlib/15_named_groups_csv_counter.x`
 
 ## Practical
 
