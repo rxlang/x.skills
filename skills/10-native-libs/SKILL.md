@@ -14,7 +14,7 @@
 | **句柄 / fd** | 所有原生 fd、mqd、shm/sem 句柄、stream/ssl 句柄都是 `int`；用完必须 `close` / `shm_close` / `stream_close` / `ssl_close` 等释放。 |
 | **异常** | 系统调用失败抛 `OSError`（含 `errno`）；参数错误抛 `TypeError` / `ValueError`；回调异常抛 `RuntimeError`。可用 `try / except OSError` 捕获。 |
 | **名称规范化** | `fiso` 的 POSIX `mq_*` / `sem_*` / `shm_*` 名称中的 `/` 会自动补齐（`"demo"` → `"/demo"`）。 |
-| **Android/bionic 限制** | bionic 无 POSIX `mqueue` 与 `shm_open`，`mq_*`、`shm_create`、`shm_attach`、`shm_open_fd`、`shm_unlink` 在 bionic 包中保留导出面但调用时抛 `OSError`；其余 pipe/FIFO/SysV IPC/信号/Unix socket 与 `SCM_RIGHTS` 均可用。 |
+| **Android/bionic 限制** | bionic 明确**不支持 System V 信号量**（`semget` / `semop` / `semctl_*`），也不支持 System V 消息队列（`msgget` / `msgsnd` / `msgrcv` / `msgctl` / `msg_stat`）、System V 共享内存（`shmget` / `shmat` / `shmctl_rm`）与 `ftok_key`；另无 POSIX `mqueue` 与 `shm_open`，`mq_*`、`shm_create`、`shm_attach`、`shm_open_fd`、`shm_unlink` 同样不可用。这些函数在 bionic 产物中保留导出面但调用时抛 `OSError`；pipe/FIFO/epoll/poll/信号/Unix socket 与 `SCM_RIGHTS`、POSIX 命名信号量（`sem_open` 等）及 `shm_map_fd` 均可用。`socket`（含 TLS）与 `openssl` 在 bionic 上完整内嵌（静态链接 OpenSSL 3）。 |
 
 ---
 
@@ -101,6 +101,8 @@
 | `semget` | `(key, nsems, flags=IPC_CREAT\|0o600)` | `int` SysV 信号量集 id |
 | `semop` | `(semid, ops)` | 执行 `[[semnum, op, flag], ...]`（支持 `SEM_UNDO`） |
 | `semctl_getval` / `semctl_setval` / `semctl_cmd` | `(semid, semnum)` / `(semid, semnum, val)` / `(semid, semnum, cmd)` | `int` 读取 / 设置 / 通用命令 |
+
+> Android/bionic 平台上**不支持 System V 信号量**：以上 `semget` / `semop` / `semctl_*` 调用时抛 `OSError`；POSIX 命名信号量（`sem_open` ~ `sem_unlink`）在 bionic 上可用。
 
 ### 信号
 
