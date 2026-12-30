@@ -4,7 +4,7 @@
 安装/发布原生包、打包 `.xe`、动态加载 `.so`、配置 CI 多平台产物。
 
 ## 核心规则
-- `fiso` / `socket` / `openssl` 已与 `xen` 一体编译成内置标准库，无需 `xen add`；其余第三方包使用 `xen add`：
+- `fiso` / `socket` / `openssl` 已与 `xen` 一体编译成内置标准库，无需 `xen add`；其余第三方包使用 `xen add`。
 - `xen add @rxlang/<name>[@ver]`：从 registry 取版本详情，按当前平台选源（当前平台单平台包 → `platform=any` → 旧格式），校验 sha256 后安装到 `$X_HOME/module/<name>`；`--local` 装到 `.x/module`。
 - **下载器与自定义逻辑**：下载链为 `.x/d/d.x`（仅哈希变化且用户确认后启用）→ `wget` → `curl` → 内置下载器；镜像/Gitee 源/下载器优先级由 `.x/d/d.json` 配置（覆盖 `$X_HOME/d/d.json`），可用 `XEN_MIRRORS` 等环境变量临时覆盖。
 - `xen install <file.xe>`：安装本地 `.xe`，对 C++ 扩展**硬校验**当前平台 `.so`；`xen pack build` / `xen pack . --single-platform=<arch>` 打单平台或多平台包。
@@ -14,7 +14,42 @@
 - `ffi.load(path)` 运行时 `dlopen` 任意 ABI2 `.so` 并返回模块对象；`ffi.loaded()` 列出已加载句柄；**禁止 `ffi.unload`** 以避免悬空函数指针。
 - 六平台：`x86_64 x86 aarch64 armv7 aarch64-bionic armv7-bionic`。`xen add` 若发现 urls 含平台化产物却无当前平台，会在下载前报错并列出可用平台。
 
+## 自定义下载器 `.x/d/d.x`
+
+`.x/d/d.x` 默认只有注释，哈希作为「未改动」基线；改过之后下次 `xen add` / `xen update` 会询问 `(y/n)`，同意后同哈希自动启用，失败自动回退 `wget` → `curl` → 内置下载器。`d.json` 可配镜像/Gitee/下载器优先级。
+
+`d.x` 由 `xen run <d.x> <输出路径> <url1> [url2 ...]` 调用，环境变量 `XEN_DL_OUT` / `XEN_DL_URLS` / `XEN_DL_SHA256` / `XEN_DL_MIRRORS`。最小可用模板（纯内置库、带 sha256 校验）：
+
+```python
+import os, sys, socket, hashlib
+
+out = os.getenv("XEN_DL_OUT") or sys.argv[1]
+urls = sys.argv[2:]
+if not urls:
+    urls = [u for u in (os.getenv("XEN_DL_URLS") or "").split(" ") if u]
+sha = os.getenv("XEN_DL_SHA256") or ""
+
+hit = False
+for url in urls:
+    try:
+        r = socket.http_request("GET", url, {}, "", 30000)
+        body = r["body"]                       # bytearray
+        if not r["ok"]: continue
+        if sha and hashlib.sha256(body).hexdigest().lower() != sha.lower(): continue
+        with open(out, "wb") as f: f.write(body)   # 写原始字节
+        hit = True
+        break
+    except Exception:
+        continue
+if not hit:
+    sys.exit(1)                                # 非 0 → 回退内置下载链
+```
+
+- 二进制文件 `open(..., "rb").read()` 返回 `bytearray`，可直接 `.decode()`；`str.decode()` 也是幂等的。
+- 想并发抢镜像可用 `go` + `make(chan str, len(urls))`；也可在 `d.x` 里调外部下载器（如 `aria2c`）写同一个 `out`。
+
 ## 示例
+- [`example/stdlib/14_custom_downloader.x`](../example/stdlib/14_custom_downloader.x)（d.x 完整模板 + 本地 HTTP 自测）
 - [`example/language/20_modules_imports.x`](../example/language/20_modules_imports.x)
 - [`example/language/21_ffi.x`](../example/language/21_ffi.x)
 
