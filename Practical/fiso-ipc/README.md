@@ -1,9 +1,8 @@
-# fiso-ipc — 用 @rxlang/fiso 做跨进程通信
+# fiso-ipc — 用 fiso 做跨进程通信
 
 真实两个 `xen` 进程通过命名管道（FIFO）传递消息；另附共享内存 + 命名信号量示例。
 
 ```sh
-xen add @rxlang/fiso
 xen run Practical/fiso-ipc/consumer.x &   # 终端 A（或后台运行）
 xen run Practical/fiso-ipc/producer.x     # 终端 B
 xen run Practical/fiso-ipc/shm_worker.x   # 共享内存 + 信号量（glibc）

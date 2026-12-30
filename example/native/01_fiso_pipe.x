@@ -1,5 +1,4 @@
-# 非标准库 @rxlang/fiso：管道、文件锁、lseek、fstat
-# 安装：xen add @rxlang/fiso
+# 内置原生库 fiso：管道、文件锁、lseek、fstat
 import fiso
 
 assert fiso.version() == "0.1.0"

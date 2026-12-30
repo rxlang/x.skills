@@ -4,7 +4,9 @@
 安装/发布原生包、打包 `.xe`、动态加载 `.so`、配置 CI 多平台产物。
 
 ## 核心规则
+- `fiso` / `socket` / `openssl` 已与 `xen` 一体编译成内置标准库，无需 `xen add`；其余第三方包使用 `xen add`：
 - `xen add @rxlang/<name>[@ver]`：从 registry 取版本详情，按当前平台选源（当前平台单平台包 → `platform=any` → 旧格式），校验 sha256 后安装到 `$X_HOME/module/<name>`；`--local` 装到 `.x/module`。
+- **下载器与自定义逻辑**：下载链为 `.x/d/d.x`（仅哈希变化且用户确认后启用）→ `wget` → `curl` → 内置下载器；镜像/Gitee 源/下载器优先级由 `.x/d/d.json` 配置（覆盖 `$X_HOME/d/d.json`），可用 `XEN_MIRRORS` 等环境变量临时覆盖。
 - `xen install <file.xe>`：安装本地 `.xe`，对 C++ 扩展**硬校验**当前平台 `.so`；`xen pack build` / `xen pack . --single-platform=<arch>` 打单平台或多平台包。
 - `xen search` / `xen info` / `xen list` / `xen remove` / `xen publish` / `xen update`（自更新 bionic/glibc 二进制）/ `xen cmd register|list|info|remove`。
 - **语言级全局指令**：脚本顶层写 `xen_cmd "name" "说明":` + 缩进块，运行该脚本即注册进 `$X_HOME/cmds.json`，任意目录 `xen <name>` 可派发，指令体拿到 `args` 与 `sys.argv`；派发时 `__name__` 为指令名（非 `"__main__"`）。与 C++ 扩展指令同表，可用内置 `cmd` 模块（`cmd.list/info/exists/remove/registry_path`）或 `xen cmd` 管理；扩展 ABI 3 的 `lax_command_*` 亦可访问。

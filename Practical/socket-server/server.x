@@ -1,5 +1,5 @@
-# socket-server/server.x — 用 @rxlang/socket 写多路由 HTTP 服务器
-# 运行：xen add @rxlang/socket && xen run Practical/socket-server/server.x [port]
+# socket-server/server.x — 用 socket 写多路由 HTTP 服务器
+# 运行：xen run Practical/socket-server/server.x [port]
 # 默认监听 127.0.0.1:18765；Ctrl-C 或收到 /shutdown 退出。
 import socket
 import sys

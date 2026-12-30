@@ -1,4 +1,4 @@
-# 非标准库 @rxlang/socket：TCP 回显服务器 + 客户端（一次性进程内演示）
+# 内置原生库 socket：TCP 回显服务器 + 客户端（一次性进程内演示）
 import socket
 
 lfd = socket.tcp_server("127.0.0.1", 0)

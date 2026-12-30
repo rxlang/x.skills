@@ -1,4 +1,4 @@
-# 非标准库 @rxlang/fiso：POSIX 共享内存 + 命名信号量（Android/bionic 下不可用，会抛 OSError）
+# 内置原生库 fiso：POSIX 共享内存 + 命名信号量（Android/bionic 下不可用，会抛 OSError）
 import fiso
 
 name = "/xskills_demo_shm"

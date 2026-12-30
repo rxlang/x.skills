@@ -1,5 +1,4 @@
-# cases/12_secure_notes.x — 用 @rxlang/openssl 做 AES-GCM 加密笔记存取
-# 安装：xen add @rxlang/openssl
+# cases/12_secure_notes.x — 用 openssl 做 AES-GCM 加密笔记存取
 import openssl
 import json
 

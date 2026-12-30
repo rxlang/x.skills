@@ -1,9 +1,8 @@
-# socket-server — 用 @rxlang/socket 写 HTTP 服务器
+# socket-server — 用 socket 写 HTTP 服务器
 
 纯 x-lang 实现的单进程 HTTP/1.1 服务器，覆盖：监听/端口复用、请求头与 Content-Length 解析、路由分派、JSON 响应、优雅退出；客户端示例覆盖 GET/POST/404。
 
 ```sh
-xen add @rxlang/socket
 xen run Practical/socket-server/server.x 18765     # 终端 A
 xen run Practical/socket-server/client.x 18765     # 终端 B
 ```

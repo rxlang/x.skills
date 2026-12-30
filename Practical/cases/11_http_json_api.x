@@ -1,5 +1,4 @@
-# cases/11_http_json_api.x — 用 @rxlang/socket 写 JSON REST API（自包含服务+客户端）
-# 安装：xen add @rxlang/socket
+# cases/11_http_json_api.x — 用 socket 写 JSON REST API（自包含服务+客户端）
 import socket
 import json
 

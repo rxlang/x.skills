@@ -7,7 +7,7 @@
 | 目录 | 用途 |
 |---|---|
 | [`skills/`](skills/README.md) | 面向 AI 的分模块 skill 主体（00–12），引用 `example/` 与 `Practical/` |
-| [`example/`](example/README.md) | 语言特性（27）、算法（13）、标准库（13）、非标准库 fiso/openssl/socket（8），共 61 个可运行示例 |
+| [`example/`](example/README.md) | 语言特性（27）、算法（13）、标准库（13）、内置原生库 fiso/openssl/socket（8），共 61 个可运行示例 |
 | [`Practical/`](Practical/README.md) | 实战工程：`socket-server`、`fiso-ipc`、`advanced-features`、`vjs`，以及 `cases/` 12 个独立实战案例 |
 | [`src/`](src/) | xlang 编写的 CLI：全局搜索、目录导航、引用校验、索引生成、统计、运行示例；`xs_cmd.x` 用原生 `xen_cmd` 注册全局指令 |
 | [`x.json`](x.json) | 标准 xlang 项目清单（`scripts` 提供 `xen setup` 及 `xen skills` / `xen search` 等快捷入口） |
@@ -46,12 +46,7 @@ xen cmd list                   # 与 cmd 模块 / C++ 扩展指令同表管理
 ## 依赖
 
 - `xen`（x-lang 工具链）：<https://github.com/rxlang/x-lang>
-- 非标准库示例与实战需要安装三个原生包（本仓库只覆盖这三个）：
-  ```sh
-  xen add @rxlang/fiso
-  xen add @rxlang/openssl
-  xen add @rxlang/socket
-  ```
+- `fiso` / `socket` / `openssl` 已收进 `xen` 内置标准库（见 [skills/10-native-libs](skills/10-native-libs/SKILL.md)），无需 `xen add`，直接 `import` 即可。
 - `Practical/vjs` 为自包含项目，纯 x-lang，无需 nodejs/npm。
 
 ## 示例与实战验证

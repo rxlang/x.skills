@@ -16,4 +16,4 @@ if lib != None:
     assert callable(getattr(lib, "version", None))
     print("21_ffi OK: " + lib.version() + ", loaded=" + str(len(ffi.loaded())))
 else:
-    print("21_ffi SKIP（先 xen add @rxlang/socket 再运行）")
+    print("21_ffi SKIP（未找到兼容 ABI2 的第三方 .so；内置库已无需 ffi.load）")

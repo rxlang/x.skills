@@ -1,5 +1,4 @@
-# 非标准库 @rxlang/socket：socketpair（同机双工字节流，零端口）
-# 安装：xen add @rxlang/socket
+# 内置原生库 socket：socketpair（同机双工字节流，零端口）
 import socket
 
 a, b = socket.socket_pair(socket.AF_UNIX, socket.SOCK_STREAM)

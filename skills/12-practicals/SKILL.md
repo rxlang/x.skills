@@ -4,8 +4,8 @@
 
 | 项目 | 说明 |
 |---|---|
-| [`Practical/socket-server/`](../Practical/socket-server/) | 用 `@rxlang/socket` 写 HTTP/TCP 服务器：路由、静态文件、并发、优雅退出 |
-| [`Practical/fiso-ipc/`](../Practical/fiso-ipc/) | 用 `@rxlang/fiso` 做跨进程通信：pipe/FIFO/共享内存 + 信号量 |
+| [`Practical/socket-server/`](../Practical/socket-server/) | 用 `socket` 写 HTTP/TCP 服务器：路由、静态文件、并发、优雅退出 |
+| [`Practical/fiso-ipc/`](../Practical/fiso-ipc/) | 用 `fiso` 做跨进程通信：pipe/FIFO/共享内存 + 信号量 |
 | [`Practical/advanced-features/`](../Practical/advanced-features/) | x-lang 高级特性实战：反射驱动插件框架、PEG 解释器、quote 代码生成、增量构建 |
 | [`Practical/vjs/`](../Practical/vjs/) | 用户自研 **Vue 3 SFC → JS 一对一编译器 vjs**，纯 x-lang 编写，含 `src/` 模块与 `xen vjs` CLI |
 | [`Practical/vjs/README.md`](../Practical/vjs/README.md) | vjs 完整设计、五张反射表、CLI 参数与浏览器验证说明 |

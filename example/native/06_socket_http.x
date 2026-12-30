@@ -1,4 +1,4 @@
-# 非标准库 @rxlang/socket：内置 HTTP 客户端（含 TLS/重定向/超时）
+# 内置原生库 socket：内置 HTTP 客户端（含 TLS/重定向/超时）
 import socket
 
 # 对本地 TCP 服务发一个原始 HTTP/1.1 请求，再用 http_parse_request 解析

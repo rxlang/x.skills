@@ -14,7 +14,7 @@
 - [07 标准库（41 个内置模块名，满血版）](skills/07-stdlib/SKILL.md)
 - [08 并发：go / chan / select / Lock](skills/08-concurrency/SKILL.md)
 - [09 包、xen CLI、ABI2、.xe 与 registry](skills/09-packages-cli/SKILL.md)
-- [10 非标准库：仅 fiso / openssl / socket](skills/10-native-libs/SKILL.md)
+- [10 内置原生库：fiso / openssl / socket](skills/10-native-libs/SKILL.md)
 - [11 算法与数据结构示例](skills/11-algorithms/SKILL.md)
 - [12 实战目录导览](skills/12-practicals/SKILL.md)
 - [x.skills 索引](skills/INDEX.md)

@@ -1,4 +1,4 @@
-# 非标准库 @rxlang/openssl：密钥生成、签名验签与自签证书
+# 内置原生库 openssl：密钥生成、签名验签与自签证书
 import openssl
 
 keys = openssl.key_generate("rsa", 2048)

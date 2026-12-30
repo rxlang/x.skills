@@ -1,8 +1,8 @@
-# 10 非标准库：仅 fiso / openssl / socket
+# 10 内置原生库：fiso / openssl / socket
 
-> 本仓库覆盖的非标准库**仅** `@rxlang/fiso`、`@rxlang/openssl`、`@rxlang/socket` 三个原生包（均支持 `x86_64`、`aarch64`、`armv7`、`x86`、`aarch64-bionic`、`armv7-bionic` 六平台，含 Android/Termux bionic）。安装：`xen add @rxlang/<name>`，安装后 `import fiso` / `import socket` / `import openssl` 即可，无需 `--ext`。
+> `fiso`、`socket`、`openssl` 已与 `xen` 一体编译，属于**内置标准库**，直接 `import fiso` / `import socket` / `import openssl` 即可，无需 `xen add`、无需加载 `.so`，也不再经过 ABI2 扩展接口。本仓库的 `example/native/` 仅覆盖这三个原生库。
 >
-> 本页返回值与参数签名依据三包 `v0.1.0` 已发布 `.xe`（`xen add` 实际装到的版本）实测 + 仓库 C++ 源码核对整理。
+> 本页返回值与参数签名依据三包 `v0.1.0` 导出面实测 + `x-lang/src/native/` 源码核对整理。
 
 ## 统一约定
 
@@ -18,7 +18,7 @@
 
 ---
 
-## `@rxlang/fiso` — 文件与 IPC 原语
+## `fiso` — 文件与 IPC 原语
 
 98 个函数 + 126 个平台常量，全部为位置参数。`get_const(name)` 可按名取常量（通常直接用导出常量如 `fiso.O_CLOEXEC`）。
 
@@ -140,7 +140,7 @@
 
 ---
 
-## `@rxlang/socket` — 网络全栈
+## `socket` — 网络全栈
 
 130 个函数 + 60 个常量，涵盖底层 socket/TCP/UDP/poll/epoll、统一明文/TLS Stream、HTTP/HTTPS、WebSocket（ws/wss）、SSE、FTP/FTPS、网络接口与定位。
 
@@ -239,7 +239,7 @@
 
 ---
 
-## `@rxlang/openssl` — OpenSSL 3
+## `openssl` — OpenSSL 3
 
 59 个函数 + 9 个常量。`version()` 返回的是底层 OpenSSL 库版本串（如 `"OpenSSL 3.0.13 30 Jan 2024"`），不是包版本。
 

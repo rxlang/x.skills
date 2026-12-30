@@ -1,6 +1,6 @@
 # cases — 独立实战案例集
 
-12 个各自独立、可直接 `xen run` 的完整实战案例，覆盖标准库与三个原生包。案例 01–10 仅依赖标准库，11–12 需先 `xen add @rxlang/socket` / `@rxlang/openssl`。
+12 个各自独立、可直接 `xen run` 的完整实战案例，覆盖标准库与三个原生包。全部案例仅依赖内置标准库（11–12 用内置 `socket` / `openssl`），无需安装包。
 
 | 案例 | 说明 | 主要能力 |
 |---|---|---|
@@ -14,11 +14,11 @@
 | [`08_expression_eval.x`](08_expression_eval.x) | 递归下降四则表达式求值器 | `re.finditer` / 递归 / `ZeroDivisionError` |
 | [`09_task_pipeline.x`](09_task_pipeline.x) | 增量 DAG 构建流水线 | `buildgraph` / `defer` / 文件指纹 |
 | [`10_cli_todo.x`](10_cli_todo.x) | 命令行待办清单（JSON 文件持久化） | `sys.argv` / `json` / `os.path` / `match/case` |
-| [`11_http_json_api.x`](11_http_json_api.x) | 自包含 HTTP/JSON REST 服务 | `@rxlang/socket` / `http_response` / `http_request` / `go` |
-| [`12_secure_notes.x`](12_secure_notes.x) | AES-GCM 加密笔记存取与篡改检测 | `@rxlang/openssl` / `pbkdf2` / `aes_gcm_*` |
+| [`11_http_json_api.x`](11_http_json_api.x) | 自包含 HTTP/JSON REST 服务 | `socket` / `http_response` / `http_request` / `go` |
+| [`12_secure_notes.x`](12_secure_notes.x) | AES-GCM 加密笔记存取与篡改检测 | `openssl` / `pbkdf2` / `aes_gcm_*` |
 
 ```sh
 xen run Practical/cases/01_config_manager.x
-xen run Practical/cases/11_http_json_api.x   # 需 xen add @rxlang/socket
-xen run Practical/cases/12_secure_notes.x    # 需 xen add @rxlang/openssl
+xen run Practical/cases/11_http_json_api.x   # 无需安装包
+xen run Practical/cases/12_secure_notes.x    # 无需安装包
 ```

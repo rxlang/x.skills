@@ -1,4 +1,4 @@
-# 非标准库 @rxlang/fiso：命名管道 FIFO（跨进程字节流）
+# 内置原生库 fiso：命名管道 FIFO（跨进程字节流）
 import fiso
 import os
 

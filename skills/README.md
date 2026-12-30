@@ -21,7 +21,7 @@
 | 07 | `07-stdlib` | 标准库 35 模块（含 sql/ast/peg/quote/框架层） |
 | 08 | `08-concurrency` | go / chan / select / Lock / task |
 | 09 | `09-packages-cli` | xen 命令、x.json/x.mod.json、ABI2、.xe、registry、ffi |
-| 10 | `10-native-libs` | 非标准库：fiso / openssl / socket（仅此三个） |
+| 10 | `10-native-libs` | 内置原生库：fiso / openssl / socket（仅此三个） |
 | 11 | `11-algorithms` | 算法与数据结构示例索引 |
 | 12 | `12-practicals` | 实战目录导览（socket 服务器、fiso IPC、高级特性、vjs） |
 
