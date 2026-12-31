@@ -1,11 +1,11 @@
-# 07 标准库（42 个内置模块名，满血版）
+# 07 标准库（45 个内置模块名，满血版）
 
 ## 何时使用
 文件/系统、数据编码、正则、数据库、元编程、解析与插件框架。
 
 ## 模块清单
 
-> 口径与 `x-lang/src/compiler.cpp` 一致：编译器 `isBuiltinModuleName` 共注册 **42 个内置模块名**（含 `os.path`、`urllib.parse` 两个子命名空间别名；按功能去重约 36 个顶层模块）。另有 `cmd`（全局指令管理）见 [09 packages-cli](09-packages-cli/SKILL.md)。
+> 口径与 `x-lang/src/compiler.cpp` 一致：编译器 `isBuiltinModuleName` 共注册 **45 个内置模块名**（43 个顶层模块名 + `os.path`、`urllib.parse` 2 个子模块名）。`cmd`（全局指令管理）见 [09 packages-cli](09-packages-cli/SKILL.md)；内嵌原生库 `fiso` / `socket` / `openssl` 详见 [10 native-libs](10-native-libs/SKILL.md)。
 
 | 组 | 模块 |
 |---|---|
@@ -18,8 +18,9 @@
 | 元编程 | `ast`（`parse`/`dump`/`walk`/`NodeVisitor`/`register_grammar`） `tokenize` |
 | 解析/生成 | `peg`（解析组合子） `quote`（准引用/codegen） `sourcemap`（Source Map v3） |
 | 框架层 | `cordis` `util.ServiceLoader` `proxy` `buildgraph` / `incremental` `cmd`（全局指令管理） |
+| 内嵌原生库 | `fiso` `socket` `openssl`（与 `xen` 一体编译，无需 `xen add`，仅位置参数；详见 [10 native-libs](10-native-libs/SKILL.md)） |
 
-合计 42 个内置模块名（含 `os.path`、`urllib.parse` 子命名空间别名）。
+合计 45 个内置模块名（43 个顶层 + `os.path`、`urllib.parse` 子模块名）。
 
 ## 关键约定与语言细节
 - `os.path` 既是扁平别名（`os.path_join`）也是子命名空间（`os.path.join`），`import os.path` 同样可用。

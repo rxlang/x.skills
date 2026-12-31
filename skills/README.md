@@ -18,7 +18,7 @@
 | 04 | `04-oop` | 类、继承、参数属性、接口/concept/enum/重载、extend 扩展方法、UFCS |
 | 05 | `05-types` | 类型系统、泛型、联合/可选、类型别名、装箱 |
 | 06 | `06-builtins-reflection` | 内建函数、反射、内建类型方法、特殊属性与属性元表 |
-| 07 | `07-stdlib` | 标准库 35 模块（含 sql/ast/peg/quote/框架层） |
+| 07 | `07-stdlib` | 标准库 45 个内置模块名（含 sql/ast/peg/quote/框架层/内嵌原生库） |
 | 08 | `08-concurrency` | go / chan / select / Lock / task |
 | 09 | `09-packages-cli` | xen 命令、x.json/x.mod.json、ABI2、.xe、registry、ffi |
 | 10 | `10-native-libs` | 内置原生库：fiso / openssl / socket（仅此三个） |
