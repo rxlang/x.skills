@@ -14,10 +14,10 @@
 | 00 | `00-start` | 工具链、运行方式、项目形态、CLI 导航 |
 | 01 | `01-lexical` | 词法、字面量、运算符、可选链与空值合并 |
 | 02 | `02-control` | 条件/循环/标签/match/switch/异常/with/defer |
-| 03 | `03-functions` | 函数、参数、闭包、推导式、生成器、装饰器 |
-| 04 | `04-oop` | 类、继承、参数属性、接口/concept/enum/重载 |
+| 03 | `03-functions` | 函数、参数、闭包、推导式、生成器、装饰器、属性元表、AST 卫生宏 |
+| 04 | `04-oop` | 类、继承、参数属性、接口/concept/enum/重载、extend 扩展方法、UFCS |
 | 05 | `05-types` | 类型系统、泛型、联合/可选、类型别名、装箱 |
-| 06 | `06-builtins-reflection` | 内建函数、反射、内建类型方法、特殊属性 |
+| 06 | `06-builtins-reflection` | 内建函数、反射、内建类型方法、特殊属性与属性元表 |
 | 07 | `07-stdlib` | 标准库 35 模块（含 sql/ast/peg/quote/框架层） |
 | 08 | `08-concurrency` | go / chan / select / Lock / task |
 | 09 | `09-packages-cli` | xen 命令、x.json/x.mod.json、ABI2、.xe、registry、ffi |

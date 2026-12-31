@@ -63,6 +63,9 @@
 - `example/language/26_del_unbound.x`
 - `example/language/27_boxing_reflection.x`
 - `example/language/28_incdec.x`
+- `example/language/29_attributes.x`
+- `example/language/30_hygienic_macros.x`
+- `example/language/31_extend_ufcs.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`
@@ -86,6 +89,7 @@
 - `example/stdlib/13_datetime_uuid.x`
 - `example/stdlib/14_custom_downloader.x`
 - `example/stdlib/15_named_groups_csv_counter.x`
+- `example/stdlib/16_system_popen.x`
 
 ## Practical
 
