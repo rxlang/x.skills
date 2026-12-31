@@ -1,15 +1,15 @@
-# 07 标准库（41 个内置模块名，满血版）
+# 07 标准库（42 个内置模块名，满血版）
 
 ## 何时使用
 文件/系统、数据编码、正则、数据库、元编程、解析与插件框架。
 
 ## 模块清单
 
-> 口径与 `x-lang/README.md` 一致：编译器 `isBuiltinModuleName` 共注册 **41 个内置模块名**（含 `os.path`、`urllib.parse` 两个子命名空间别名；按功能去重约 35 个顶层模块）。另有 `cmd`（全局指令管理）见 [09 packages-cli](09-packages-cli/SKILL.md)。
+> 口径与 `x-lang/src/compiler.cpp` 一致：编译器 `isBuiltinModuleName` 共注册 **42 个内置模块名**（含 `os.path`、`urllib.parse` 两个子命名空间别名；按功能去重约 36 个顶层模块）。另有 `cmd`（全局指令管理）见 [09 packages-cli](09-packages-cli/SKILL.md)。
 
 | 组 | 模块 |
 |---|---|
-| 系统/IO | `sys` `os`（含 `os.path` 与 `os.walk`） `os.path` `pathlib` `shutil` `time` `datetime` `argparse` |
+| 系统/IO | `sys` `os`（含 `os.path` 与 `os.walk`） `os.path` `system` `pathlib` `shutil` `time` `datetime` `argparse` |
 | 数值/随机 | `math` `random` `statistics` `heapq` `bisect` |
 | 数据/编码 | `json` `csv` `struct` `string` `textwrap` `base64` `binascii` `hashlib` `uuid` `urllib` `urllib.parse` |
 | 文本 | `re`（`DOTALL`/`IGNORECASE`/`MULTILINE`，偏移为码点；支持位置分组 `m.group(1)` 与 `(?P<name>...)` 命名组 / `(?P=name)` 反向引用，配 `m.group("name")` `m.groupdict()` `m.start("name")` 等） |
@@ -19,10 +19,11 @@
 | 解析/生成 | `peg`（解析组合子） `quote`（准引用/codegen） `sourcemap`（Source Map v3） |
 | 框架层 | `cordis` `util.ServiceLoader` `proxy` `buildgraph` / `incremental` `cmd`（全局指令管理） |
 
-合计 41 个内置模块名（含 `os.path`、`urllib.parse` 子命名空间别名）。
+合计 42 个内置模块名（含 `os.path`、`urllib.parse` 子命名空间别名）。
 
 ## 关键约定与语言细节
 - `os.path` 既是扁平别名（`os.path_join`）也是子命名空间（`os.path.join`），`import os.path` 同样可用。
+- `system.popen(cmd[, mode="r"[, data=None]])`：`mode="r"` 读取 stdout 返回 `str`，`mode="w"` 写入 stdin 返回退出码 `int`；`os.popen` 为别名。仅位置参数，错误用法给出准确签名（`xen help system.popen`）。
 - `csv.write(rows)` 把行列表序列化为**字符串**；`csv.read` 同时接受 CSV 文本、行列表（如 `csv.write` 的 rows）与文本行列表，统一返回行列表——`csv.read(csv.write(rows)) == rows`。
 - `binascii.hexlify/unhexlify/crc32` 处理字节；`base64` / `hashlib` / `uuid` 中 `uuid4()` 直接返回 36 字符字符串，`uuid` 模块提供 `uuid1`/`uuid4`/`uuid5`（无 `uuid3`）。
 - `datetime.date(...).isoformat()` 含时间部分（如 `"2026-12-27T00:00:00"`）；`statistics.median` 返回浮点。
@@ -34,6 +35,7 @@
 
 ## 示例（全部可运行）
 - [`example/stdlib/01_sys_os_path.x`](../example/stdlib/01_sys_os_path.x)
+- [`example/stdlib/16_system_popen.x`](../example/stdlib/16_system_popen.x)（shell 命令执行与参数错误提示）
 - [`example/stdlib/02_math_random_statistics.x`](../example/stdlib/02_math_random_statistics.x)
 - [`example/stdlib/03_json_csv_struct.x`](../example/stdlib/03_json_csv_struct.x)
 - [`example/stdlib/04_hash_encoding.x`](../example/stdlib/04_hash_encoding.x)

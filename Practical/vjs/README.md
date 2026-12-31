@@ -1,6 +1,6 @@
 # vjs demo
 
-`.vue -> .js` 一对一编译器，纯 x-lang 写，独立项目，不认识 qjsweb。
+`.vue -> .js` 一对一编译器，纯 x-lang 写，不依赖 nodejs/npm，产物交给浏览器原生 ESM 加载。
 
 ## 模块拆分
 
@@ -54,7 +54,7 @@ xen run src/vjscc.x Todo.vue # 只编一个
 xen selftest                 # 编译器自身回归
 ```
 
-产物落当前目录，供静态服务（如 qjsweb 的 `www/`）使用。两边唯一的接口是磁盘上多了几个 `.js`/`.css`。
+产物落当前目录，供任意静态 HTTP 服务使用；唯一接口是磁盘上多了几个 `.js`/`.css`。
 
 `vue.runtime.esm-browser.js` 是**预置标准件**，已随项目附带：Vue 3.5.48 官方 `dist/vue.runtime.esm-browser.prod.js`（117 KB，MIT），从公共 CDN 取来改名即用。它只是浏览器自己加载的一个独立 ESM 文件 —— 不进编译链、不打包、不整合、不碰 nodejs/npm。importmap 指向它，编译器不进浏览器。
 
@@ -70,7 +70,7 @@ python3 -m http.server 8931
 # 浏览器打开 http://127.0.0.1:8931/index.html
 ```
 
-`index.html` 与产物用相对路径，整个目录放到任意静态根（含 qjsweb 的 `www/`）都可直接服务；两边唯一的接口仍是"磁盘上多了几个文件"。`index.html` 现在由 `xen vjs` 自动产出，用 `--out=` 时 `index.html` 和 `vue.runtime.esm-browser.js` 都会自动落到目标目录，不用手动搬。
+`index.html` 与产物用相对路径，整个目录放到任意静态根都可直接服务。`index.html` 由 `xen vjs` 自动产出，用 `--out=` 时 `index.html` 和 `vue.runtime.esm-browser.js` 都会自动落到目标目录，不用手动搬。
 
 实机（headless Chromium）验证过：五个组件全部挂载，`scopeId` 逐个挂对；点按钮 `clicked 0 -> 1`、`v-model` 输入后 `v-for` 新增一项。第三刀做了 `v-if` 链 `A -> B -> OTHER` 切换、`v-once` 不更新、`v-memo` 只在依赖变化时更新、动态参数名、`@click.once` 点两次只 +1、`@keyup.enter` 命中 +10。第四刀的 `Macro.vue` 另做了一轮交互：`v-bind="attrs"` 的 `title`、`:class`/`:style` 归一化、props/computed 渲染、`defineExpose` 暴露的 `ping`、点击后 `defineEmits` 的 `emit('ping')` 计数、普通 `<script>` 的 `name` 与 `inheritAttrs: false`、`defineOptions` 自定义字段 —— 全部通过，控制台零错误。第五刀另验了自动生成的 index.html 在浏览器里五个挂载点全部渲染，`--out=_www` 生成的目录单独起静态服务同样跑通。第六刀对 `app/` 两个小应用另做了一轮 25 项交互断言（headless Chromium）：props / 动态参数名 / `v-bind` 对象 / `:style` / `v-for` / `v-if` 链 / `defineOptions` / expose 的初始渲染全对；`v-model` 输入 + 回车新增一项、`@click.stop` 新增、`@click.once` 点两次只 +1、state 链切到 busy/other、`v-once` 改值不更新、`v-memo` 依赖变才更新、动态参数名换 key、`reset` 清空并触发 emit、调色板选色与 toggle 显隐 —— **25/25 全 OK，控制台零错误**。目录输入另验了就地/异地输出、显式文件优先、增删组件自动跟随、手写保护与 force、JIT 三模式产物逐字节一致、TS 拒绝 rc=1、零 `.tmp` 残留。第七刀对 `Md.vue` 另做 26 项浏览器断言：夜间配色逐项核对 computed 颜色（body `#0d1117`、卡片 `#161b22`、边框 `#30363d`、h1 `#79c0ff`、h3 `#d2a8ff`、粗体 `#ffa657`、表头 `#58a6ff`、斑马纹 `#1c2128`、textarea 暗底）；`#`/`##`/`###` 各级标题、`**粗体**` 转 `<strong class="md-b">`（全局样式生效）、表头 3 列 / 4 行数据 / 单元格内粗体 / 表格边框；以及改 textarea 后 `computed` 重解析出新的标题、表格和块数 —— **26/26 全 OK，控制台零错误**。
 
@@ -293,20 +293,14 @@ xen vjs --dir=slots --graph-info
 - **`graph/` 三组件演示**：组件 import 边、具名插槽、`defineModel`、动态组件、`v-model` 三种修饰符、`v-for of` 三变量、`v-text`、`:deep` / `:global`
 - **轻量模块图**：BFS 收边 + 拓扑序、内容摘要（含外链 src）、增量编译、失效向下游传播、历史产物回收；`--graph-info` / `--force` / `--no-graph` 三个开关
 - 实机对 `graph/Parent.vue` 做 24 项浏览器断言：组件链渲染、具名插槽与回退、`defineModel` 双向、`:deep`/`:global` 颜色、动态组件切换与 `v-show`、`v-for of` 三变量、`v-text`、三种 `v-model` 修饰符 —— **24/24 全 OK，控制台零错误**。另验 JIT 三模式 9 个产物逐字节一致、依赖改动传播、新增/删除组件增删跟随、TS 拒绝 rc=1、零 `.tmp` 残留
-- 写这一版撞出的 x-lang 边界：`re.finditer` 的 `match.start()/end()` 与 `str.find` 是**字节偏移**，而字符串切片按**码点**，中文源码里混用会切错段。当时 `<template>` 深度配对改成"把标签文本换成唯一 ASCII 标记再配对"，全程不碰偏移数字（收口层落地后已换成直接按码点偏移切片）；`>` / `+` / `~` 组合符也不再被挂 scopeId
 
 第十一刀新增：
 - **`slots/` 三层链演示**：作用域插槽（提供端 props + fallback、消费端解构）、`v-model:title` 自定义参数、具名 `defineModel('title')`、组件/元素无参 `v-bind`
 - **模块图增强**：跨目录 import 边、循环依赖与同名冲突诊断、`--graph-info` 显示产物清单与本次重编标记
 - 实机 16 项浏览器断言：组件链渲染、具名 defineModel 双向、无参 v-bind 透传 `id`/`data-*` 且与 scoped 共存、两处作用域插槽解构、默认插槽 props、slot fallback 未被误用、`:deep` 上色 —— **16/16 全 OK，控制台零错误**。另验六条编译路径、依赖改动传播到两层下游、增删组件回收、JIT 三模式 9 个产物逐字节一致、TS 拒绝 rc=1、零 `.tmp` 残留
-- 写 selftest 时又撞了一次那个老坑：`os.path.join` / `os.path.isfile` 在 x-lang 里都不是合法写法（`os` 模块提供的是 `os.path_join` / `os.isfile` 这类扁平函数），点号会报 `'module' 没有属性 'path'`。已统一改掉
 
 **明确不支持**：TS、动态指令参数带修饰符、`v-memo` 嵌套 `v-for` 的 keyed 形态、`withDefaults` 等需要类型的宏；`:slotted()` 是简化实现（给内部挂同一个 scopeId，未走官方 `-s` 后缀标记）。
 
 ## 写产物
 
 `write_atomic` 走 `.tmp` + `os.rename`，半写状态对外不可见；`_x_/<entry>.e` 是 xen 自己的编译器缓存（路径+mtime+size+buildId）。vjs 自己那份 `.vjs-graph.json` 是第十刀起的轻量账本，与 xen 缓存互不干涉。
-
-## 一处 x-lang 边界（实跑发现）
-
-被 `import` 的模块里，`concept` 定义的名字**不是运行时全局**：模块内函数引用它报 `NameError`，`dir(模块)` 也看不到，`getattr` 取不到；入口模块（直接运行）内 `isinstance`/`instanceof`/`.__methods__` 全正常。所以本项目的 concept 校验放在 `src/vjscc.x` 入口侧。这是语言侧的观察，不影响 vjs 实现。

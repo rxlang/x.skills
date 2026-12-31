@@ -8,11 +8,12 @@
 
 | 约定 | 说明 |
 | --- | --- |
-| **仅位置参数** | x-lang ABI 2 原生函数不支持关键字参数；可选参数省略时必须**从前往后连续传入**，要传第 N 个可选参数就得把它前面的都传齐。 |
+| **仅位置参数** | 三个内置原生库只接受位置参数，传关键字参数会抛 `TypeError` 并附准确签名；可选参数省略时必须**从前往后连续传入**，要传第 N 个可选参数就得把它前面的都传齐。全部签名可由 `xen help -l fiso|socket|openssl`、`xen help <模块.函数>` 查询（运行时参数错误取自同一张表）。 |
 | **超时 `timeout_ms`** | 默认 `-1` 表示无限等待；非负超时到期时，读取/接收/等待类接口返回 `None`（`fiso.read` 的 EOF 例外，返回空 `bytes`，以此区分超时与 EOF）。 |
 | **字节数据** | 二进制返回值为 `bytes` 序列（x-lang 运行时类型为 `bytearray`，可 `.decode()` 转 `str`）；`bytes` / `str` 参数互通，内部统一按字节处理。 |
 | **句柄 / fd** | 所有原生 fd、mqd、shm/sem 句柄、stream/ssl 句柄都是 `int`；用完必须 `close` / `shm_close` / `stream_close` / `ssl_close` 等释放。 |
-| **异常** | 系统调用失败抛 `OSError`（含 `errno`）；参数错误抛 `TypeError` / `ValueError`；回调异常抛 `RuntimeError`。可用 `try / except OSError` 捕获。 |
+| **异常** | 系统调用失败抛 `OSError`（含 `errno`）；参数错误抛 `TypeError` / `ValueError`（附准确用法）；回调异常抛 `RuntimeError`。可用 `try / except OSError` 捕获。 |
+| **参数顺序提示** | `openssl.hash` / `openssl.hash_bytes` 是 `(data, alg="sha256")`：第一参为数据、第二参为算法名。误写成 `(alg, data)` 会给出明确的顺序提示；未知算法名同时列出支持的算法与签名。 |
 | **名称规范化** | `fiso` 的 POSIX `mq_*` / `sem_*` / `shm_*` 名称中的 `/` 会自动补齐（`"demo"` → `"/demo"`）。 |
 | **Android/bionic 限制** | bionic 明确**不支持 System V 信号量**（`semget` / `semop` / `semctl_*`），也不支持 System V 消息队列（`msgget` / `msgsnd` / `msgrcv` / `msgctl` / `msg_stat`）、System V 共享内存（`shmget` / `shmat` / `shmctl_rm`）与 `ftok_key`；另无 POSIX `mqueue` 与 `shm_open`，`mq_*`、`shm_create`、`shm_attach`、`shm_open_fd`、`shm_unlink` 同样不可用。这些函数在 bionic 产物中保留导出面但调用时抛 `OSError`；pipe/FIFO/epoll/poll/信号/Unix socket 与 `SCM_RIGHTS`、POSIX 命名信号量（`sem_open` 等）及 `shm_map_fd` 均可用。`socket`（含 TLS）与 `openssl` 在 bionic 上完整内嵌（静态链接 OpenSSL 3）。 |
 

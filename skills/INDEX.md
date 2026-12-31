@@ -11,7 +11,7 @@
 - [04 面向对象：类、接口、concept、枚举、重载](skills/04-oop/SKILL.md)
 - [05 类型系统：注解、泛型、联合、别名与装箱](skills/05-types/SKILL.md)
 - [06 内建函数、反射与内建类型方法](skills/06-builtins-reflection/SKILL.md)
-- [07 标准库（41 个内置模块名，满血版）](skills/07-stdlib/SKILL.md)
+- [07 标准库（42 个内置模块名，满血版）](skills/07-stdlib/SKILL.md)
 - [08 并发：go / chan / select / Lock](skills/08-concurrency/SKILL.md)
 - [09 包、xen CLI、ABI2、.xe 与 registry](skills/09-packages-cli/SKILL.md)
 - [10 内置原生库：fiso / openssl / socket](skills/10-native-libs/SKILL.md)
