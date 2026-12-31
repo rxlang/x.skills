@@ -45,7 +45,7 @@ if not hit:
     sys.exit(1)                                # 非 0 → 回退内置下载链
 ```
 
-- 二进制文件 `open(..., "rb").read()` 返回 `bytearray`，可直接 `.decode()`；`str.decode()` 也是幂等的。
+- 二进制文件 `open(..., "rb").read()` 返回 `bytearray`，可直接 `.decode()`；`str.decode()` 也是幂等的。文本模式（默认 / `"r"`）严格按 UTF-8 解码，读非 UTF-8 文件抛 `UnicodeDecodeError`（含字节偏移与首字节），不会静默产出乱码。
 - 想并发抢镜像可用 `go` + `make(chan str, len(urls))`；也可在 `d.x` 里调外部下载器（如 `aria2c`）写同一个 `out`。
 
 ## 示例

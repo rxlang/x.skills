@@ -24,11 +24,16 @@
 ## 关键约定与语言细节
 - `os.path` 既是扁平别名（`os.path_join`）也是子命名空间（`os.path.join`），`import os.path` 同样可用。
 - `system.popen(cmd[, mode="r"[, data=None]])`：`mode="r"` 读取 stdout 返回 `str`，`mode="w"` 写入 stdin 返回退出码 `int`；`os.popen` 为别名。仅位置参数，错误用法给出准确签名（`xen help system.popen`）。
+- `system.system(cmd) -> int`（`os.system(cmd)` 为别名）：经 `/bin/sh -c` 执行命令返回退出码，`0` 成功、`128+信号` 被信号终止、`-1` 无法启动；`xen help system.system`。
 - `csv.write(rows)` 把行列表序列化为**字符串**；`csv.read` 同时接受 CSV 文本、行列表（如 `csv.write` 的 rows）与文本行列表，统一返回行列表——`csv.read(csv.write(rows)) == rows`。
 - `binascii.hexlify/unhexlify/crc32` 处理字节；`base64` / `hashlib` / `uuid` 中 `uuid4()` 直接返回 36 字符字符串，`uuid` 模块提供 `uuid1`/`uuid4`/`uuid5`（无 `uuid3`）。
 - `datetime.date(...).isoformat()` 含时间部分（如 `"2026-12-27T00:00:00"`）；`statistics.median` 返回浮点。
 - `collections.Counter` 可空构造 `Counter()` 后 `c[k] += 1` 逐个累加（已实现 `__getitem__`/`__setitem__`），也可由可迭代对象初始化；`c[k]` 不存在时返回 `0`。
 - `re` 匹配对象用 `m.group(n)` / `m.group("name")` 取位置/命名分组，`m.groupdict()` 取命名组字典，`m.start()`/`m.end()`/`m.span()` 返回码点偏移（同样接受组名）；`re.compile` 返回可复用 pattern。
+- `re.sub(pattern, repl, text)`：`repl` 可为 `str` 或**回调**（收匹配对象、须返回 `str`）；非 str 且不可调用（或回调返回非 str）抛 `TypeError`，不会静默字符串化。
+- 文本模式读文件（默认 / `"r"`）严格按 UTF-8 解码，非 UTF-8 字节抛 `UnicodeDecodeError`（消息含路径/字节偏移/首字节并提示用 `"rb"`）；二进制模式 `open(p, "rb").read()` 返回 `bytearray`，`write` 接受 `bytearray`/`bytes` 按原始字节写。
+- `json.loads` 输出字典的键顺序不承诺（当前按键名排序），不要依赖源文本键序；需要稳定顺序显式 `sorted(d.keys())`。
+- `ast` 为自定义 grammar 提供统一诊断出口：`ast.line_col(src, offset)`（0-based 码点 → `{line,col,offset}`）、`ast.diagnostic(src, offset, expected, filename, span)`、`ast.fail(...)`（抛出与 `peg.parse` / 内置语法同格式的 `SyntaxError: file:line:col: 期望 X（行 l 列 c，偏移 a..b）`）。
 - `itertools` 函数返回列表（非惰性）；`heapq` 不能直接比较 tuple 元素。
 - `sourcemap.SourceMap` 行列 API 为 **1-based**，`add_mapping` / `add_node` / `emit` / `to_json` / `save`。
 - `quote.template` 占位符 `@{name[:filter]}`，过滤器 `:lit` `:raw` `:ident` `:json`。

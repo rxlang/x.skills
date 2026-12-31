@@ -10,7 +10,7 @@
 - `switch / case`：历史形态，支持 `case 1, 2:` 与 `default:`。
 - `try / except / else / finally`：`except E`（类型变量）、`except (A, B)`、裸 `raise` 重抛、自定义异常类；异常对象常用 `e.type` / `e.args` / `e.message`。
 - `with expr as x:` 需要 `__enter__` / `__exit__`；`defer expr()` 在函数退出时按 **LIFO** 执行（正常返回、异常展开、生成器耗尽均触发）。
-- `del x` 删除局部绑定，之后再访问抛 `UnboundLocalError`；仅作用于函数局部，不影响全局同名变量。
+- `del x` 删除局部绑定，之后再访问抛 `UnboundLocalError`；读取未赋值的局部变量（含分支未覆盖 / 先引用后赋值）同样抛 `UnboundLocalError`（消息带变量名与行号），不会静默当作 `None`；仅作用于函数局部，不影响全局同名变量。
 
 ## 已知坑
 - `defer` 后直接跟表达式，**没有冒号**（`defer cleanup()`，不是 `defer: cleanup()`）。

@@ -5,6 +5,7 @@
 
 ## 核心规则
 - 类型注解不强制静态推导，定位是**运行时约束检查**；`typeof x` 返回类型名字符串。
+- 模板字面量类型用反引号：``type ID = `id-${string}` ``（`${...}` 内为类型）；反引号普通字符串不是 shell 调用。
 - `type Num = int | float`、`type MaybeStr = str?` 等类型别名有运行时对象，可用于注解、`isinstance`、`dir`/`getattr`；**联合别名本身不能直接作为 `isinstance` 第二参数**。
 - 类型别名**编译期展开**：`type MyInt = int` 后 `42 satisfies MyInt`、`3.7 as MyInt`、`7 instanceof MyInt`、`MyInt(7)` 均按目标类型生效；支持链式别名、联合/可空、注解展开、**先使用后定义**（前向引用）与环别名保护（`type A = B; type B = A` 不死循环）。
 - `def identity<T>(value: T) -> T`、`def add<T: Addable>(a: T, b: T)`：带 concept 约束的泛型在调用时校验，自定义类型须具备要求的方法，否则 `TypeError`。
