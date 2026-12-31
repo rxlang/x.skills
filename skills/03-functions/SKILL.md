@@ -12,7 +12,7 @@
 - `yield` 生成器惰性执行，`next(g)` 推进，`list(g)` 耗尽；`for/while ... else` 可用。
 - 装饰器 `@deco` 可用；**函数对象不支持设置自定义属性**（`fn.n = 1` 报错），用闭包容器共享状态。
 - **属性装饰器**：`@route` / `@inject` / `@serialize` / `@meta` / `@attr(name, value)` / `@attr(name=value)` 是轻量元数据，编译期写入对象元表（无注解处理器）：函数/类读 `__attrs__`，类字段读 `__field_attrs__`，方法读 `__method_attrs__`；无参属性值为 `True`，带参在定义处求值；其余装饰器仍按运行时应用，二者可混用。详见 [06 builtins-reflection](../06-builtins-reflection/SKILL.md)。
-- **编译期卫生宏 `macro`**：`macro swap(a, b):` 定义，编译期做 AST → AST 展开（先于作用域分析），语句宏按语句序列展开、宏体为单条 `return expr` 时作表达式宏；宏体内新绑定的本地名按 gensym 重命名（不污染调用点同名变量），形参替换为调用点 AST；宏自身无运行时绑定（`dir()` 不可见）；可调用其它宏但**禁止直接/间接递归**（编译期报错），展开深度上限 16；不做图灵完备宏系统。
+- **编译期卫生宏 `macro`**：`macro swap(a, b):` 定义，编译期做 AST → AST 展开（先于作用域分析），语句宏按语句序列展开、宏体为单条 `return expr` 时作表达式宏；宏体内新绑定的本地名按 gensym 重命名（不污染调用点同名变量），形参替换为调用点 AST；宏自身无运行时绑定（`dir()` 不可见）；可调用其它宏但**禁止直接/间接递归**（编译期报错），展开深度上限 16；不做图灵完备宏系统。`macro` 是**语句起始上下文关键字**（不是保留字），`macro = 1` / `macro(...)` / 方法名等标识符位置仍可用。宏相关错误统一报 `编译期展开冲突：…`（参数个数、表达式位置用了语句宏、递归、超深、重复定义）。
 
 ## 示例
 - [`example/language/07_functions.x`](../example/language/07_functions.x)
