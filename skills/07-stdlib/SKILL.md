@@ -16,7 +16,7 @@
 | 函数/容器 | `collections`（`Counter`/`deque`） `itertools`（返回列表） `functools`（`reduce`/`partial`） |
 | 数据库 | `sql`（内嵌 SQLite 3.49：`open`/`exec`/`query`/`prepare`） `registry`（类 Windows 注册表） |
 | 元编程 | `ast`（`parse`/`dump`/`walk`/`NodeVisitor`/`register_grammar`） `tokenize` |
-| 解析/生成 | `peg`（解析组合子） `quote`（准引用/codegen） `sourcemap`（Source Map v3） |
+| 解析/生成 | `peg`（解析组合子 + 可组合语法：`cut`/`commit`+`label`+`recover`/`parse_report` 错误边界、`grammar`/`compose`/`extend`/`override`/`scoped`+`rule`/`named` 语法一等值、`scope`/`declare`/`resolve`/`symbol` 符号绑定、`indent`/`dedent`/`line` 缩进词法层、左递归+packrat、`state`/`state.update` 增量重解析） `quote`（准引用/codegen） `sourcemap`（Source Map v3） |
 | 框架层 | `cordis` `util.ServiceLoader` `proxy` `buildgraph` / `incremental` `cmd`（全局指令管理） |
 | 内嵌原生库 | `fiso` `socket` `openssl`（与 `xen` 一体编译，无需 `xen add`，仅位置参数；详见 [10 native-libs](10-native-libs/SKILL.md)） |
 
@@ -39,6 +39,7 @@
 - `itertools` 函数返回列表（非惰性）；`heapq` 不能直接比较 tuple 元素。
 - `sourcemap.SourceMap` 行列 API 为 **1-based**，`add_mapping` / `add_node` / `emit` / `to_json` / `save`。
 - `quote.template` 占位符 `@{name[:filter]}`，过滤器 `:lit` `:raw` `:ident` `:json`。
+- `peg` 可组合语法：`peg.grammar(name, rules, start=...)` 返回语法一等值（`parse` / `rule(name)` / `names()` / `name` / `entry`），`compose` `extend` `override` `scoped` 做继承/覆盖/按域挂载；`peg.rule(name)`/`named(name)` 为命名引用。`peg.parse_report(rule, text, filename)` 不抛异常，返回 `{ok, value, errors}`，每条诊断与期望项带 `line/col/end_line/end_col`（1-based 码点）与 `offset/end_offset`（码点）、`byte_start/byte_end`（UTF-8 字节），与 `ast.line_col`、`sourcemap`、节点位置同口径。`peg.state(rule, text)` 的快照可 `update(text)` 增量重解析（结果与全量一致，带符号原语的语法自动走全量）。
 
 ## 示例（全部可运行）
 - [`example/stdlib/01_sys_os_path.x`](../example/stdlib/01_sys_os_path.x)
@@ -51,6 +52,7 @@
 - [`example/stdlib/07_sql.x`](../example/stdlib/07_sql.x)
 - [`example/stdlib/08_ast_tokenize_meta.x`](../example/stdlib/08_ast_tokenize_meta.x)
 - [`example/stdlib/09_peg_quote.x`](../example/stdlib/09_peg_quote.x)
+- [`example/stdlib/19_peg_composable.x`](../example/stdlib/19_peg_composable.x)（可组合语法：错误边界 / grammar 继承 / 符号 / 缩进 / 左递归 / 增量重解析）
 - [`example/stdlib/10_framework_layer.x`](../example/stdlib/10_framework_layer.x)
 - [`example/stdlib/11_sql_transactions.x`](../example/stdlib/11_sql_transactions.x)
 - [`example/stdlib/12_re_collections.x`](../example/stdlib/12_re_collections.x)

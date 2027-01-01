@@ -95,6 +95,7 @@
 - `example/stdlib/16_system_popen.x`
 - `example/stdlib/17_argparse_cli.x`
 - `example/stdlib/18_ast_diagnostics.x`
+- `example/stdlib/19_peg_composable.x`
 
 ## Practical
 
