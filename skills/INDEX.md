@@ -68,6 +68,7 @@
 - `example/language/30_hygienic_macros.x`
 - `example/language/31_extend_ufcs.x`
 - `example/language/32_context_conflicts.x`
+- `example/language/33_generic_annotations.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`
