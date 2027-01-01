@@ -4,6 +4,7 @@
 安装/发布原生包、打包 `.xe`、动态加载 `.so`、配置 CI 多平台产物。
 
 ## 核心规则
+- **import 语法**：`import 模块[.子模块]` / `from 模块 import 名字` / `from . import 子模块`；Swift 风格选择性导入 `import [import-kind] 模块名.符号名`（`kind` ∈ `class`/`struct`/`enum`/`protocol`/`interface`/`concept`/`func`/`var`/`let`/`typealias`，只绑定符号并运行时校验种类，不符抛 `ImportError`，支持 `as` 与多级模块路径）；`import [import-kind]` 后没有 `模块名.符号名` 时按同名包导入（`import struct` 仍为内置 `struct` 模块，`import class` 导入名为 `class` 的包），支持 `;` 分隔语句。
 - `fiso` / `socket` / `openssl` 已与 `xen` 一体编译成内置标准库，无需 `xen add`；其余第三方包使用 `xen add`。
 - `xen add @rxlang/<name>[@ver]`：从 registry 取版本详情，按当前平台选源（当前平台单平台包 → `platform=any` → 旧格式），校验 sha256 后安装到 `$X_HOME/module/<name>`；`--local` 装到 `.x/module`。
 - **下载器与自定义逻辑**：下载链为 `.x/d/d.x`（仅哈希变化且用户确认后启用）→ `wget` → `curl` → 内置下载器；镜像/Gitee 源/下载器优先级由 `.x/d/d.json` 配置（覆盖 `$X_HOME/d/d.json`），可用 `XEN_MIRRORS` 等环境变量临时覆盖。
