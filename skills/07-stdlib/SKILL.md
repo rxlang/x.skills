@@ -33,6 +33,7 @@
 - `re` 匹配对象用 `m.group(n)` / `m.group("name")` 取位置/命名分组，`m.groupdict()` 取命名组字典，`m.start()`/`m.end()`/`m.span()` 返回码点偏移（同样接受组名）；`re.compile` 返回可复用 pattern。
 - `re.sub(pattern, repl, text)`：`repl` 可为 `str` 或**回调**（收匹配对象、须返回 `str`）；非 str 且不可调用（或回调返回非 str）抛 `TypeError`，不会静默字符串化。
 - 文本模式读文件（默认 / `"r"`）严格按 UTF-8 解码，非 UTF-8 字节抛 `UnicodeDecodeError`（消息含路径/字节偏移/首字节并提示用 `"rb"`）；二进制模式 `open(p, "rb").read()` 返回 `bytearray`，`write` 接受 `bytearray`/`bytes` 按原始字节写。
+- `argparse.ArgumentParser([prog])` + `add_argument`（`--name`、位置参数、`type=int`/`float`、`default`、`action="store_true"`、`required`、`choices`、`dest`、`help`）链式返回 parser；`parse_args([argv])` 返回参数命名空间（属性访问，如 `args.port`），缺省取 `sys.argv[1:]`。注意短选项别名与长选项同写时按长选项 `dest` 解析。
 - `json.loads` 输出字典的键顺序不承诺（当前按键名排序），不要依赖源文本键序；需要稳定顺序显式 `sorted(d.keys())`。
 - `ast` 为自定义 grammar 提供统一诊断出口：`ast.line_col(src, offset)`（0-based 码点 → `{line,col,offset}`）、`ast.diagnostic(src, offset, expected, filename, span)`、`ast.fail(...)`（抛出与 `peg.parse` / 内置语法同格式的 `SyntaxError: file:line:col: 期望 X（行 l 列 c，偏移 a..b）`）。
 - `itertools` 函数返回列表（非惰性）；`heapq` 不能直接比较 tuple 元素。
@@ -55,3 +56,5 @@
 - [`example/stdlib/12_re_collections.x`](../example/stdlib/12_re_collections.x)
 - [`example/stdlib/13_datetime_uuid.x`](../example/stdlib/13_datetime_uuid.x)
 - [`example/stdlib/15_named_groups_csv_counter.x`](../example/stdlib/15_named_groups_csv_counter.x)（命名组 / csv 列表 / Counter 自增 / chan 迭代）
+- [`example/stdlib/17_argparse_cli.x`](../example/stdlib/17_argparse_cli.x)（命令行参数解析）
+- [`example/stdlib/18_ast_diagnostics.x`](../example/stdlib/18_ast_diagnostics.x)（ast 统一诊断出口与自定义 grammar）

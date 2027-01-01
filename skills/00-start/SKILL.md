@@ -9,6 +9,8 @@
 - **项目形态**：`x.json`（应用，含 `entry` 与 `scripts`）或 `x.mod.json`（可发布模块，含 `export` / `cxx`）。
 - `scripts` 中的 `.x` 路径会被 `xen <script名> [参数...]` 直接派发为 `xen run ...`，即 npm 式项目脚本；真正的全局指令用脚本顶层的 `xen_cmd "name" "说明":` + 缩进块注册（任意目录 `xen <name>` 可达），无需 C++ 扩展；C++ 扩展仍可用 `xen cmd register <name> <so>`，两者共用 `$X_HOME/cmds.json`，由 `cmd` 模块与 `xen cmd list|info|remove` 管理。
 - 平台名：`x86_64` `x86` `aarch64` `armv7` + bionic 版 `aarch64-bionic` `armv7-bionic`（Android/Termux）。bionic 与 glibc 的 `.so` 不通用。
+- 内置模块口径：**45 个内置模块名**（43 个顶层 + `os.path` / `urllib.parse` 2 个子模块名），含与 `xen` 一体编译的 `fiso` / `socket` / `openssl`。
+- 语言新特性：属性元表（`@route`/`@inject`/`@serialize`/`@meta`/`@attr`）、编译期卫生宏（`macro`）、扩展方法与 UFCS（`extend Type:` / `x.f(...)`），用法可查 `xen help macro|extend|attr|ufcs|conflict`。
 - 仓库自身也是标准 xlang 项目：`x.json` 的 `entry` 是 `src/xskills.x`，`src/` 下是 xlang 编写的 CLI。
 
 ## CLI 导航（本仓库）
@@ -23,6 +25,12 @@ xen skills check                # 校验 skills 文档中引用的 example/Pract
 xen skills stats                # 文件/行数统计
 xen skills index                # 生成 skills/INDEX.md
 xen skills run example/language/01_lexical_literals.x
+
+# 工具链统一用法表（命令 / 语法 / 模块.函数）
+xen help                # 分页命令表
+xen help macro          # 语法详解（也支持 extend / attr / ufcs / conflict / system.popen）
+xen help -l 关键词       # 列出用法表条目
+xen list / xen remove   # 本地已装包列表 / 卸载
 ```
 `x.json` 注册了 `xen setup`（安装全局指令）及项目内入口；在仓库目录执行 `xen setup` 后，
 `src/xs_cmd.x` 里的原生 `xen_cmd` 会把 `skills` / `show` / `check` / `stats` / `find` 注册成全局指令，任意目录可用。

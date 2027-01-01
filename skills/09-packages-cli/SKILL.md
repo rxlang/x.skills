@@ -18,6 +18,8 @@
 
 `.x/d/d.x` 默认只有注释，哈希作为「未改动」基线；改过之后下次 `xen add` / `xen update` 会询问 `(y/n)`，同意后同哈希自动启用，失败自动回退 `wget` → `curl` → 内置下载器。`d.json` 可配镜像/Gitee/下载器优先级。
 
+`xen add` / `xen update` 下载在 TTY 下显示进度条（百分比 / 已下载与总大小 / 速度 / 剩余时间，未知大小显示转圈 + 字节 + 速度），非 TTY 静默；`XEN_PROGRESS=0` / `XEN_NO_PROGRESS=1` 关闭，`XEN_PROGRESS=1` 强制显示。下载途中 Ctrl+C 立即取消并清理临时文件（不再切镜像/下载器），退出码 `130`；再按一次才强制结束。
+
 `d.x` 由 `xen run <d.x> <输出路径> <url1> [url2 ...]` 调用，环境变量 `XEN_DL_OUT` / `XEN_DL_URLS` / `XEN_DL_SHA256` / `XEN_DL_MIRRORS`。最小可用模板（纯内置库、带 sha256 校验）：
 
 ```python

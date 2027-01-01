@@ -17,6 +17,7 @@
 - [10 内置原生库：fiso / openssl / socket](skills/10-native-libs/SKILL.md)
 - [11 算法与数据结构示例](skills/11-algorithms/SKILL.md)
 - [12 实战目录导览](skills/12-practicals/SKILL.md)
+- [13 扩展能力：属性元表、卫生宏、扩展方法与 UFCS](skills/13-extensions/SKILL.md)
 - [x.skills 索引](skills/INDEX.md)
 - [x.skills — 面向 AI 的 x-lang 文档 skills](skills/README.md)
 
@@ -66,6 +67,7 @@
 - `example/language/29_attributes.x`
 - `example/language/30_hygienic_macros.x`
 - `example/language/31_extend_ufcs.x`
+- `example/language/32_context_conflicts.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`
@@ -90,6 +92,8 @@
 - `example/stdlib/14_custom_downloader.x`
 - `example/stdlib/15_named_groups_csv_counter.x`
 - `example/stdlib/16_system_popen.x`
+- `example/stdlib/17_argparse_cli.x`
+- `example/stdlib/18_ast_diagnostics.x`
 
 ## Practical
 
@@ -111,6 +115,7 @@
 - `Practical/cases/10_cli_todo.x`
 - `Practical/cases/11_http_json_api.x`
 - `Practical/cases/12_secure_notes.x`
+- `Practical/cases/13_meta_di.x`
 - `Practical/cases/README.md`
 - `Practical/fiso-ipc/README.md`
 - `Practical/fiso-ipc/consumer.x`

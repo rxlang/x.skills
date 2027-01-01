@@ -1,6 +1,6 @@
 # cases — 独立实战案例集
 
-12 个各自独立、可直接 `xen run` 的完整实战案例，覆盖标准库与三个原生包。全部案例仅依赖内置标准库（11–12 用内置 `socket` / `openssl`），无需安装包。
+13 个各自独立、可直接 `xen run` 的完整实战案例，覆盖标准库与三个原生包。全部案例仅依赖内置标准库（11–12 用内置 `socket` / `openssl`），无需安装包。
 
 | 案例 | 说明 | 主要能力 |
 |---|---|---|
@@ -16,6 +16,7 @@
 | [`10_cli_todo.x`](10_cli_todo.x) | 命令行待办清单（JSON 文件持久化） | `sys.argv` / `json` / `os.path` / `match/case` |
 | [`11_http_json_api.x`](11_http_json_api.x) | 自包含 HTTP/JSON REST 服务 | `socket` / `http_response` / `http_request` / `go` |
 | [`12_secure_notes.x`](12_secure_notes.x) | AES-GCM 加密笔记存取与篡改检测 | `openssl` / `pbkdf2` / `aes_gcm_*` |
+| [`13_meta_di.x`](13_meta_di.x) | 属性元表驱动路由表 + 扩展方法与 UFCS | `@route` / `@serialize` / `__method_attrs__` / `extend dict` / UFCS |
 
 ```sh
 xen run Practical/cases/01_config_manager.x

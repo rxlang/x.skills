@@ -23,6 +23,7 @@
 | 09 | `09-packages-cli` | xen 命令、x.json/x.mod.json、ABI2、.xe、registry、ffi |
 | 10 | `10-native-libs` | 内置原生库：fiso / openssl / socket（仅此三个） |
 | 11 | `11-algorithms` | 算法与数据结构示例索引 |
-| 12 | `12-practicals` | 实战目录导览（socket 服务器、fiso IPC、高级特性、vjs） |
+| 12 | `12-practicals` | 实战目录导览（socket 服务器、fiso IPC、高级特性、vjs、13 个独立案例） |
+| 13 | `13-extensions` | 扩展能力：属性元表、卫生宏、扩展方法与 UFCS（含冲突诊断） |
 
 > 索引可由 `xen skills index` 重新生成到 `skills/INDEX.md`。
