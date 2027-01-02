@@ -25,6 +25,6 @@
 | 11 | `11-algorithms` | 算法与数据结构示例索引 |
 | 12 | `12-practicals` | 实战目录导览（socket 服务器、fiso IPC、高级特性、vjs、13 个独立案例） |
 | 13 | `13-extensions` | 扩展能力：属性元表、卫生宏、扩展方法与 UFCS（含冲突诊断） |
-| 14 | `14-reactive-syntax` | 表达式化语法：块 if/when/try、后缀 unless/until、管道 `\|>`、Swift 属性/下标/包装器、by 委托、类型类、Vue 响应式原语（app 模块） |
+| 14 | `14-reactive-syntax` | 表达式化语法：块 if/when/try、后缀 unless/until、管道 `\|>`、Swift 属性/下标/包装器、by 委托、类型类、extension 扩展/新类型与接收者函数类型、Vue 响应式原语（app 模块） |
 
 > 索引可由 `xen skills index` 重新生成到 `skills/INDEX.md`。

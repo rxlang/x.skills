@@ -117,4 +117,43 @@ b = fmap(lambda x: x + 1, Box(1))       # Box(2)
 c = bind(Box(2), lambda x: Box(x * 10)) # Box(20)
 assert isinstance(b, Box) and isinstance(c, Box)
 
+
+# ---- 类型扩展块 extension [type] Foo:（方法 + 计算属性写入类方法表）----
+class Vec:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+extension Vec:
+    def manhattan(self):
+        return self.x + self.y
+    norm1:
+        get:
+            return self.x + self.y
+
+v = Vec(3, 4)
+assert v.manhattan() == 7 and v.norm1 == 7
+
+# ---- 名义新类型 extension type Name = T（opaque newtype，isinstance 隔离）----
+extension type Meters = float
+m = Meters(6.0)
+assert (m + Meters(2)).value == 8.0 and (2 + m).value == 8.0
+assert m < 10 and m.value == 6.0
+assert isinstance(m, Meters) and not isinstance(6.0, Meters)
+
+# ---- 函数类型注解（含 Kotlin 接收者形式）----
+type StrOp = str.(int) -> string
+def repeat_s(s: str, n: int) -> str:
+    out = ""
+    i = 0
+    while i < n:
+        out += s
+        i += 1
+    return out
+assert repeat_s instanceof StrOp
+
+def run_op(f: str.(int) -> string, s: str, n: int) -> string:
+    return f(s, n)
+assert run_op(repeat_s, "ab", 2) == "abab"
+
 print("EXPRESSIVE_FORMS PASSED")
