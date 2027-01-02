@@ -12,6 +12,8 @@
 | `AttributeError: '<Cls>' 没有属性 '__<x>_w'` | 属性包装器在**首次读**时惰性构造；`__init__` 直接写包装器字段时实例尚未创建 | 先读一次 `self.<x>` 触发构造，或不在 `__init__` 写入，使用字段初值 |
 | `AttributeError: 'dict' 没有属性 'foo'` | 模板/普通代码里对普通 `dict` 使用点号读键 | 用下标 `d["foo"]`；只有 `reactive()` 代理支持点号/下标等价 |
 | `TypeError: 不支持的二元运算: int 和 list`（管道中） | `x |> f(a)` 把 x 追加为**最后**位置参数 | 要放首参用 `x |> (_ + a)` 或 `f(x, a)`；`nums |> sum()` 写 `nums |> sum` |
+| `NameError: 名 'upper' 未定义`（管道中） | `strip` / `upper` 等对象方法不是全局函数，右侧名称按全局名查找 | 用 `_` 占位方法调用：`"  hi " |> _.strip() |> _.upper()` |
+| 编译错误 `缩进不匹配：期望 0 空格，得到 2 空格` | 块表达式的 `else:` / `elif:` / `case:` / `except:` 与起始行不同列（顶层须顶格） | 把分支关键字移到与 `if:` / `when:` / `try:` 同列；分支体再缩进一层 |
 | `<template>` 报 `期望 ')'，但得到 '?'` | 模板表达式按 x-lang 语法解析，不支持 C/JS `? :` | 写 `a if cond else b` |
 | 模板显示 `<VueRef object>` | 模板不对 ref 自动拆箱 | 写 `{{ r.value }}`、`:attr='r.value'`、`v-bind='d.value'` |
 | 模板 `v-if` 引用 `v-for` 变量报 `NameError` | 同节点 `v-if` **先于** `v-for` 求值 | 把 `v-if` 放到 `v-for` 内部的元素上 |
@@ -38,6 +40,7 @@
 
 ### 控制流与表达式
 - 块表达式（`if` / `when` / `try`）只在语句级；值为分支最后一个 `ExprStmt`（隐式 return）；括号内的 INDENT 被抑制。
+- 块表达式分支缩进：`elif:` / `else:`、`case:`、`except:` / `else:` / `finally:` 必须与起始 `if:` / `when:` / `try:` 同列（顶层 0 空格，函数体内与起始行对齐），否则报 `缩进不匹配：期望 N 空格，得到 M 空格`。
 - `when` / `match` 分支必须 `case` 前缀，精确匹配；`switch` 是历史形态（`case 1, 2:` / `default:`）。
 - 后缀 `if / unless / while / until` 修饰单条简单语句，可串联；三元 `a if c else b` 缺 `else` 回退为后缀条件语句。
 - `for / while ... else` 仅自然结束（未 `break`）时执行；`defer` 按 LIFO，正常/异常/生成器耗尽均触发。

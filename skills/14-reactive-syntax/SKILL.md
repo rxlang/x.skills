@@ -33,6 +33,7 @@
 - `if` 支持 `elif` 链与可选 `else`；无分支命中且无 `else` 时值为 `None`。
 - `when` 是 `match` 的别名，**分支必须 `case` 前缀**（可带 guard / `as` / `|` / `_`），至少 1 个分支；精确匹配（`case 90:` 不匹配 95）。
 - `try` 至少要有 `except` 或 `finally`；`finally` 不改变表达式值。
+- **分支缩进同列**：`elif:` / `else:`、`case:`、`except:` / `else:` / `finally:` 必须与对应的 `if:` / `when:` / `try:` 起始行**同列缩进**（顶层即顶格 0 空格，函数体内与 `if` 对齐）；多缩进会报 `缩进不匹配：期望 0 空格，得到 2 空格`（数字随起始列变化）。分支体相对分支关键字再缩进一层。
 - 分支末尾 `ExprStmt` 隐式转为 `return`（显式 `return` 不受影响）；块表达式只能出现在语句级，括号内不解析缩进块。三元 `a if c else b` 独立；`a if c` 缺 `else` 回退为后缀条件语句。
 
 ### 后缀修饰符
@@ -46,6 +47,7 @@
 | `x |> f(a, b)` | `f(a, b, x)` | **x 追加为最后位置参数** |
 | `x |> _.upper()` | `(lambda _: _.upper())(x)` | 右侧含 `_` → 包 lambda |
 - 易错：`nums |> sum()` → `sum()(nums)` 报错，应写 `nums |> sum`；`x |> add(10)` 是 `add(10, x)`，要 `add(x, 10)` 用 `x |> (_ + 10)`；管道后接比较运算符加括号 `assert (x |> f) == y`。
+- **对象方法不是全局函数**：`strip` / `upper` 等须写 `_` 占位，如 `"  hi " |> _.strip() |> _.upper()`；直接写 `"  hi " |> strip |> upper` 报 `NameError: 名 'upper' 未定义`。
 
 ### Swift 属性
 - 访问器参数默认值：`set → value`、`willSet → newValue`、`didSet → oldValue`；可自定义参数名。
@@ -91,6 +93,8 @@
 | `when` 表达式分支 | `when x: 1: "a"` | `when x: case 1: "a"` | 分支必须 `case` 前缀 |
 | 管道调用目标 | `nums \|> sum()` | `nums \|> sum` | Call 追加尾参 → `sum()(nums)` |
 | 管道参数顺序 | `x \|> add(10)` 期望 `add(x,10)` | `x \|> (_ + 10)` | x 是最后位置参数 |
+| 管道调用方法 | `" hi " \|> strip \|> upper` | `" hi " \|> _.strip() \|> _.upper()` | 方法非全局函数，报 `NameError` |
+| 块表达式分支缩进 | `else:` / `case:` 缩进多一格 | 与起始 `if:` / `when:` / `try:` 同列（顶层顶格） | 报 `缩进不匹配：期望 0 空格，得到 2 空格` |
 | 字典内 setup | `"setup": def(): return {...}` | `"setup": make` | 字典值不支持内联 `def():` |
 | 模板插值 ref | `{{ title }}` | `{{ title.value }}` | 不自动解包，输出 `<VueRef object>` |
 | 模板三元 | `cond ? a : b` | `a if cond else b` | 模板表达式是 x-lang 语法 |
