@@ -13,10 +13,14 @@
 - `x as string` 转换、`v satisfies int` 运行时满足检查、`value!` 非空断言。
 - `constexpr LIMIT = 10 * 10` 编译期常量。
 - 装箱类型 `Integer` / `Double` / `Boolean` / `String` 与标量自动拆箱；子类可自定义运算符覆盖拆箱。
+- **函数类型注解（含接收者）**：`(A, B) -> R`、`fn(x: A, y: B) -> R`、`Recv.(A) -> R`（规范化串中参数标签丢弃、`None → null`）；`satisfies` / `as` / `instanceof` 只校验可调用性与位置 arity（接收者占 1 名额），不校验参数/返回具体类型；联合中的函数类型加括号 `((int) -> int) | None`。详见 [14-reactive-syntax](../14-reactive-syntax/SKILL.md)。
+- **`extension type Name = T` 名义新类型** vs `type X = T` 纯别名：前者生成独立运行时类（`.value` / `unwrap()`，算术重包装，`isinstance` 隔离），后者编译期展开无新类型。
 
 ## 示例
 - [`example/language/13_type_system.x`](../example/language/13_type_system.x)
 - [`example/language/33_generic_annotations.x`](../example/language/33_generic_annotations.x)（`Frag[]` / `list[Frag]` / `unknown[]` 泛型注解与运行时检查）
+- [`example/language/34_expressive_forms.x`](../example/language/34_expressive_forms.x)（名义新类型 + 接收者函数类型注解）
+- [`example/language/36_expressive_patterns.x`](../example/language/36_expressive_patterns.x)（`Yuan.(Yuan) -> Yuan` 与联合函数类型边界）
 - [`example/language/22_type_alias_closure.x`](../example/language/22_type_alias_closure.x)（别名编译期展开、前向引用、环保护）
 - [`example/language/12_oop_advanced.x`](../example/language/12_oop_advanced.x)（boxing 子类）
 - [`example/language/27_boxing_reflection.x`](../example/language/27_boxing_reflection.x)（装箱运算优先与自描述）

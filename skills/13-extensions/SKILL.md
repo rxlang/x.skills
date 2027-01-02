@@ -58,11 +58,18 @@ extend str:
 - 运行期兜底：`type()` 动态生成的类编译期看不到已有方法，`extend` 冲突抛「扩展方法冲突」并拒绝覆盖。
 - 用法表可查：`xen help attr` / `xen help macro` / `xen help extend` / `xen help ufcs` / `xen help conflict`。
 
+## 与 `extension` 的对比（Swift 风格类型扩展）
+- `extension Foo:` / `extension type Foo:`：写入类方法表 `cls->methods`（与扩展槽），支持 `def`、计算属性 `get`/`set`、下标 `subscript`；**不允许新增存储字段**；同一类型多次扩展时**后定义覆盖先定义**。
+- `extend Type:`：按类型 id 写入方法槽，仅 `def` 方法；同名冲突（与类已有方法/内建方法/重复注册）编译期拒绝或运行期抛「扩展方法冲突」。
+- `extension type Name = T`：生成独立运行时包装类（名义新类型，`isinstance` 隔离），与 `type X = T` 编译期别名不同。
+- 详见 [14-reactive-syntax](../14-reactive-syntax/SKILL.md)。
+
 ## 已知坑
 - 函数对象仍不能任意赋自定义属性（`fn.n = 1` 报错）；元数据统一走属性装饰器写 `__attrs__`。
 - 宏在模块顶层定义；宏体内不做图灵完备代码生成。
 - `extend` 不能覆盖已有方法（同名即编译期冲突），只能给没有该方法的类型补能力。
 - UFCS 只回退到**模块顶层**同名函数。
+- 全局边界速查见 [15-boundaries](../15-boundaries/SKILL.md)。
 
 ## 示例（全部可运行）
 - [`example/language/29_attributes.x`](../example/language/29_attributes.x)（属性装饰器与元表查询）

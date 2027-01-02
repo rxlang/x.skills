@@ -8,9 +8,10 @@
 | [`Practical/fiso-ipc/`](../Practical/fiso-ipc/) | 用 `fiso` 做跨进程通信：pipe/FIFO/共享内存 + 信号量 |
 | [`Practical/advanced-features/`](../Practical/advanced-features/) | x-lang 高级特性实战：反射驱动插件框架、PEG 解释器、quote 代码生成、增量构建 |
 | [`Practical/cases/13_meta_di.x`](../Practical/cases/13_meta_di.x) | 属性元表驱动路由表 + `extend dict` 扩展 + UFCS 链式调用 |
+| [`Practical/cases/14_reactive_editor.x`](../Practical/cases/14_reactive_editor.x) | 响应式配置编辑器：`extension type` + Swift 属性/包装器/`by` 委托 + 类型类管道 + Vue 原生 `app` 模板与双向绑定 |
 | [`Practical/vjs/`](../Practical/vjs/) | 用户自研 **Vue 3 SFC → JS 一对一编译器 vjs**，纯 x-lang 编写，含 `src/` 模块与 `xen vjs` CLI |
 | [`Practical/vjs/README.md`](../Practical/vjs/README.md) | vjs 完整设计、五张反射表、CLI 参数与浏览器验证说明 |
-| [`Practical/cases/`](../Practical/cases/README.md) | 13 个独立可运行的实战案例（配置管理、日志分析、CSV 报表、事件总线、状态机、并发流水线、LRU 缓存、表达式求值、增量 DAG、CLI 待办、HTTP JSON API、加密笔记、属性元表路由 DI） |
+| [`Practical/cases/`](../Practical/cases/README.md) | 14 个独立可运行的实战案例（配置管理、日志分析、CSV 报表、事件总线、状态机、并发流水线、LRU 缓存、表达式求值、增量 DAG、CLI 待办、HTTP JSON API、加密笔记、属性元表路由 DI、响应式配置编辑器） |
 
 ## vjs 亮点（AI 学习 x-lang 的高级范例）
 - 五张反射注册表由 `dir()` 自动发现 + `getattr()` 动态分派，无第二份清单、无 if-elif 链；

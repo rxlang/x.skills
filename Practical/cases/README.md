@@ -1,6 +1,6 @@
 # cases — 独立实战案例集
 
-13 个各自独立、可直接 `xen run` 的完整实战案例，覆盖标准库与三个原生包。全部案例仅依赖内置标准库（11–12 用内置 `socket` / `openssl`），无需安装包。
+14 个各自独立、可直接 `xen run` 的完整实战案例，覆盖语言内核、标准库与三个内置原生包。全部案例仅依赖内置能力（11–12 用内置 `socket` / `openssl`，14 用语言内核 `app` 模块），无需安装包。
 
 | 案例 | 说明 | 主要能力 |
 |---|---|---|
@@ -17,9 +17,11 @@
 | [`11_http_json_api.x`](11_http_json_api.x) | 自包含 HTTP/JSON REST 服务 | `socket` / `http_response` / `http_request` / `go` |
 | [`12_secure_notes.x`](12_secure_notes.x) | AES-GCM 加密笔记存取与篡改检测 | `openssl` / `pbkdf2` / `aes_gcm_*` |
 | [`13_meta_di.x`](13_meta_di.x) | 属性元表驱动路由表 + 扩展方法与 UFCS | `@route` / `@serialize` / `__method_attrs__` / `extend dict` / UFCS |
+| [`14_reactive_editor.x`](14_reactive_editor.x) | 响应式配置编辑器：名义新类型 + Swift 属性/包装器/委托 + 类型类管道 + Vue 原生模板与双向绑定 | `extension type` / `@W` / `by self.val` / `fmap` / `\|>` / `app` / `define_model` / `watch_effect` |
 
 ```sh
 xen run Practical/cases/01_config_manager.x
 xen run Practical/cases/11_http_json_api.x   # 无需安装包
 xen run Practical/cases/12_secure_notes.x    # 无需安装包
+xen run Practical/cases/14_reactive_editor.x # 语言内核 app + 声明式语法综合
 ```

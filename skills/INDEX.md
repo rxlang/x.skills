@@ -19,6 +19,7 @@
 - [12 实战目录导览](skills/12-practicals/SKILL.md)
 - [13 扩展能力：属性元表、卫生宏、扩展方法与 UFCS](skills/13-extensions/SKILL.md)
 - [14 表达式化语法与声明式特性：块表达式、后缀修饰符、管道、Swift 属性/委托/类型类、Vue 响应式原语](skills/14-reactive-syntax/SKILL.md)
+- [15 语言边界与排错手册：症状、成因与正确写法](skills/15-boundaries/SKILL.md)
 - [x.skills 索引](skills/INDEX.md)
 - [x.skills — 面向 AI 的 x-lang 文档 skills](skills/README.md)
 
@@ -72,6 +73,8 @@
 - `example/language/33_generic_annotations.x`
 - `example/language/34_expressive_forms.x`
 - `example/language/35_vue_reactive.x`
+- `example/language/36_expressive_patterns.x`
+- `example/language/37_reactive_todo.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`
@@ -121,6 +124,7 @@
 - `Practical/cases/11_http_json_api.x`
 - `Practical/cases/12_secure_notes.x`
 - `Practical/cases/13_meta_di.x`
+- `Practical/cases/14_reactive_editor.x`
 - `Practical/cases/README.md`
 - `Practical/fiso-ipc/README.md`
 - `Practical/fiso-ipc/consumer.x`

@@ -2,73 +2,125 @@
 
 ## 何时使用
 - 让 `if / when / try` 返回值、Ruby 风格后缀条件、F# 风格管道；
-- Swift 风格类定义：计算属性、属性观察器、下标、属性包装器；
-- Kotlin / Dart 风格接口委托（`by`）与带接收者的函数调用（UFCS）；
-- Haskell / Swift 协议式类型类（Functor / Applicative / Monad）；
+- Swift 风格类定义：计算属性、属性观察器、下标、属性包装器、`extension` 类型扩展块与 `extension type` 名义新类型；
+- Kotlin / Dart 风格接口委托（`by`）与带接收者的函数调用（UFCS）、函数类型注解 `Recv.(A) -> R`；
+- Haskell / Swift 协议式类型类（`Functor` / `Applicative` / `Monad`）；
 - Vue 风格响应式 UI（`ref` / `create_app().mount()` / 模板 / `define_model` 双向绑定）。
 
-## 核心规则
+所有特性均在**语言内核**实现（非标准库包）；`app` 不计入 45 个内置模块名。
 
-### 块表达式（Swift / Kotlin）
-- `x = if cond: ... else: ...`、`x = when subj: case v: ... case _: ...`、`x = try: ... except T as e: ... else: ... finally: ...` 的值 = **分支最后一个表达式语句**。
-- `when` 是 `match` 的别名，表达式形式分支必须用 `case` 前缀；**精确匹配**（`case 90:` 只匹配 90，不匹配 95）。
-- 只在**语句级**可用（括号内 INDENT 被抑制，不能在子表达式位置写缩进块）；单行三元 `a if c else b` 不受影响。
-- 缺 `else` 的 `if c:` 块表达式取不到分支时值为 `None`。
+## 语法速查
 
-### 后缀修饰符（Ruby）
-- `stmt if cond` / `stmt unless cond`（= `if not cond`）/ `stmt while cond` / `stmt until cond`（= `while not cond`）。
-- `unless` / `until` 也有普通语句形式（`unless cond:` / `until cond:` + `else:`）。
-- **优先级提示**：`assert (x |> f) == y` —— 管道之后直接写 `==` 会先被当作语句结束，需要括号。
+| 特性 | 语法 | 关键语义 |
+|---|---|---|
+| 块表达式 | `x = if c: ... elif c2: ... else: ...`、`when v: case p: ...`、`try: ... except E as e: ... else: ... finally: ...` | 值为分支最后一个 `ExprStmt`；仅语句级 |
+| 后缀修饰符 | `stmt if c`、`stmt unless c`、`stmt while c`、`stmt until c` | `unless = if not`、`until = while not`；可串联 |
+| 管道 | `x |> f`、`x |> f(a)`、`x |> _.m()` | 见下方「管道脱糖三规则」 |
+| 计算属性 | `area: get: ... set(v): ...` | → `__get_area` / `__set_area` |
+| 观察器 | `balance = 0: willSet(nv): ... didSet(old): ...` | 存储属性 + 惰性初始化 + 观察顺序 |
+| 下标 | `subscript(i): get: ... set(v): ...` 或 `subscript(i): <直接块>` | → `__getitem__` / `__setitem__` |
+| 属性包装器 | `@W(tag="x") field = init` | 首次读惰性构造 `W(tag="x", wrappedValue=init)` |
+| 类委托 | `class C(Base) implements I by self.g:` | `by` 只接受 `self.` 路径；仅读取/方法调用转发 |
+| 类型扩展块 | `extension Foo:` / `extension type Foo:` | `def` / 计算属性 / 下标；写入类方法表 |
+| 名义新类型 | `extension type Meters = float` | 独立包装类，`.value` / `unwrap()`，`isinstance` 隔离 |
+| 函数类型 | `(A, B) -> R`、`fn(x: A) -> B`、`Recv.(A) -> R` | 运行时检查可调用性 + 位置 arity |
+| 类型类 | `implements Functor, Applicative, Monad` | 全局 `fmap`/`ap`/`bind`/`pure` + `Monad.then_` |
+| Vue 原语 | `import class app.*` | `ref`/`reactive`/`computed`/`watch`/`watch_effect`/`define_model`/`create_app`/`h`/`is_ref`/`next_tick` + 类 `Ref`/`Computed`/`Reactive`/`VNode`/`App` |
 
-### 管道 `|>`（F# / Elixir）
-- `x |> f`：`f` 非调用目标时 `f(x)`；`x |> f(a)`：**x 追加为最后一个位置参数**。
-- `_` 占位左侧值（**只求值一次**）：`x |> _.upper() |> (_ + "!")`。
+## 精确语义与脱糖
 
-### Swift 属性（解析期脱糖为 `__get_x` / `__set_x` / `__will_x` / `__did_x` 方法）
-- 计算属性：`area: get: return self.w * self.h`（`set(v)` 可选；只写 `set` 时读取抛 `AttributeError`）。
-- 观察器：`name = "": willSet(new_value): ... didSet: ...`（仍是存储属性，惰性初始化；`didSet` 内可用 `oldValue`）。
-- 下标：`subscript(i): get: ... set(v): ...` 脱糖为 `__getitem__` / `__setitem__`。
-- 属性包装器：`@Ctx(timeout=30) conn = "db"` —— 字段变为包装器实例，读写转发 `wrappedValue`。
-- 类体内 `name:` 冒号形式与标签语句区分（类体内不会解析为标签）。
+### 块表达式
+- `if` 支持 `elif` 链与可选 `else`；无分支命中且无 `else` 时值为 `None`。
+- `when` 是 `match` 的别名，**分支必须 `case` 前缀**（可带 guard / `as` / `|` / `_`），至少 1 个分支；精确匹配（`case 90:` 不匹配 95）。
+- `try` 至少要有 `except` 或 `finally`；`finally` 不改变表达式值。
+- 分支末尾 `ExprStmt` 隐式转为 `return`（显式 `return` 不受影响）；块表达式只能出现在语句级，括号内不解析缩进块。三元 `a if c else b` 独立；`a if c` 缺 `else` 回退为后缀条件语句。
 
-### 类委托 `by`（Kotlin / Dart）
-- `class C(Base) by self.g:` —— **只能是 `self.字段` 路径**；未实现的成员转发给 `self.g`。
-- `implements` 的编译期"方法齐全"检查对委托放行（委托对象上有同名成员即视为已实现）。
-- 查找顺序：跳过接口基类的 stub → 委托对象 → 完整基类链回退。
+### 后缀修饰符
+- `unless` = `if not`、`until` = `while not`；也有普通语句形式（`unless cond:` / `until cond:`，`unless` 支持 `else`，`until` 不支持）。
+- 修饰对象是单条简单语句；多个后缀可串联（`x += 1 if a unless b`）。
 
-### 带接收者的函数调用（UFCS）
-- `receiver.fn(args)` 在 `fn` 方法槽（类方法 / `extend` 槽 / 内建方法）未命中时回退 `fn(receiver, args)`；`OP_LOAD_METHOD_SOFT` 实现，零字符串扫描。
+### 管道 `|>`（解析期脱糖，左侧只求值一次）
+| 写法 | 脱糖 | 说明 |
+|---|---|---|
+| `x |> f` | `f(x)` | 非调用目标 |
+| `x |> f(a, b)` | `f(a, b, x)` | **x 追加为最后位置参数** |
+| `x |> _.upper()` | `(lambda _: _.upper())(x)` | 右侧含 `_` → 包 lambda |
+- 易错：`nums |> sum()` → `sum()(nums)` 报错，应写 `nums |> sum`；`x |> add(10)` 是 `add(10, x)`，要 `add(x, 10)` 用 `x |> (_ + 10)`；管道后接比较运算符加括号 `assert (x |> f) == y`。
 
-### 类型类（Functor / Applicative / Monad）
-- 内建接口类：`class Box implements Functor, Applicative, Monad:` 需实现 `map(f)` / `ap(other)` / `bind(f)`。
-- 组合子：`fmap(f, box)`、`ap(mf, mv)`、`bind(m, f)`、`pure(Cls, v)`（回退 `Cls(v)`）、`then_(m, f)`。
+### Swift 属性
+- 访问器参数默认值：`set → value`、`willSet → newValue`、`didSet → oldValue`；可自定义参数名。
+- 计算属性可只写 `get`（只读）或 `set`（读取抛 `AttributeError`）；下标只支持 `get` / `set`，直接块等价于只读 `get`。
+- 观察器属性后端字段为 `self.__<name>_store`，首次读/写惰性初始化；必须有初值；写入顺序 `willSet(new)` → 写后端 → `didSet(old)`。
+- 属性包装器：非元数据装饰器（`@route`/`@inject`/`@serialize`/`@meta`/`@attr` 不算）把字段替换为 `self.__<name>_w`，`get` 中惰性构造并传 `wrappedValue=初值`，读写默认转发 `wrapper.wrappedValue`，可写显式 `get`/`set` 覆盖。
+- **边界**：惰性构造发生在**首次读**；若 `obj.__init__` 中首次操作是写且未先读，抛 `AttributeError: ... 没有属性 '__<name>_w'`。应先读一次或不在构造中写入包装器字段。
 
-### Vue 响应式原语（语言内核 `app` 模块，非标准库包）
-- `import class app.*` 通配导入全部公开符号（跳过 `_` 开头）。
-- `ref(v)`：读 `r.value` 追踪、写触发；`reactive(dict)`：键级追踪，点号与下标等价；`computed(fn)`：惰性 + 脏级联。
-- `watch(src, cb)` / `watch_effect(fn)`；`define_model(init)` 返回带 `is_model` 标记的 ref。
-- `create_app({"setup": fn, "template": str, "components": {...}})` + `app.mount("#")` 返回根 VNode；`setup()` 只执行一次（结果缓存）。
-- 模板：`{{ expr }}` 插值、`:attr` / `v-bind:attr`、`@evt` / `v-on:evt`（表达式允许赋值）、`v-bind` 对象展开、`v-if`、`v-for="x in xs"`（含 `(k, v) in dict`）、`v-model`。
-- 组件 `v-model` 与 `define_model()` 双向 wire：**初值取父目标当前值**；写回前值相等短路（不会形成 fwd/back 回环）。
-- `VNode.fire(event, ...)` 同步派发并刷新所属 app；文本节点在 `children` 里是 `str`，查找元素 VNode 需按 `tag` 递归。
-- 字典字面量里的多行模板串需要显式 `+` 拼接（不支持隐式相邻字符串拼接）。
+### 类委托 `by`
+- 语法顺序：`class Name([基类...]) [implements I1, I2] [by self.<path>]:`；`by` 后只能 `self.field` / `self.a.b`，脱糖为类属性 `__delegate__ = ["field", ...]`。
+- 读取顺序：真实成员（跳过接口 stub）→ `__get_<name>` → `__delegate__` 路径转发 → 全链回退（含接口默认实现）；本类方法优先。
+- **setter 不转发**，委托仅作用读取与方法调用；委托方法中的 `self` 是**委托对象本身**。
+- 委托路径解析禁止再进入委托（避免委托字段未初始化时自引用递归），故不展开委托对象自身的链式 `by`。
 
-### 类型扩展与名义新类型（extension / extension type）
-- `extension Foo:` 或 `extension type Foo:`：重开类型块，支持 `def` 方法、`get`/`set(v)` 计算属性、`subscript` 下标（复用脱糖为 `__get_*`/`__set_*`/`__getitem__`）。用户类成员写入 `cls->methods`（属性分发可见），内建类型只写扩展槽；不支持新增存储字段。
-- `extension type Name = T`：名义新类型（opaque newtype）——独立包装类（区别于 `type X = T` 纯别名）。`.value` / `.unwrap()` 取值、`Meters(m)` 幂等构造、`isinstance` 类型隔离；算术双向运算结果重新包装、比较直接作用于底层值；可再 `extension Meters:` 扩展。
-- 一元 `-` 不走运行时 dunder（既有规则），用 `Meters(-m.value)` 或方法替代；`str(obj)` 不回调 `__str__`，用 `.value` 取值。
+### UFCS 与函数类型注解
+- `receiver.fn(args)` 在方法槽未命中时回退顶层 `fn(receiver, args)`（`OP_LOAD_METHOD_SOFT`，方法槽优先，零字符串扫描）。
+- 函数类型规范化串：`"(A, B) -> R"` / `"Recv.(A) -> R"`，参数标签 `name: T` 丢弃，`None → null`。
+- `satisfies` / `as` / `instanceof` **只检查可调用性 + 位置 arity**（接收者占 1 名额），不校验参数/返回的具体类型；默认值、`*args`/`**kwargs`、`FF_KWONLY`、原生函数、BoundMethod、`__call__` 实例宽松通过。
+- 联合/可空中函数类型加括号 `((int) -> int) | None`；返回联合写 `(int) -> (int | str)`。
 
-### 函数类型注解（含接收者）
-- 三种写法：`(A, B) -> R`、`fn(A, B) -> R`、Kotlin 接收者形式 `Recv.(A) -> R`（参数标签 `name: T` 可选）。
-- `__annotations__` 规范化串为 `"(A, B) -> R"` / `"Recv.(A) -> R"`；接收者函数类型值仍是普通函数，调用时首参传接收者。
-- `satisfies` / `as` / `instanceof` 运行时检查：验证可调用性（含 `__call__` 实例）及普通字节码函数位置参数 arity（接收者占 1 个名额；默认值/vararg 宽松）。
-- 返回联合类型写 `(A) -> (B | C)`；外层 `|` 与函数类型混用时给函数类型加括号 `((int) -> int) | None`。
+### 类型类
+- 内建 `Functor` / `Applicative` / `Monad` 是接口类（`isInterface=true`）；`isinstance(x, Monad)` 依赖 `implements` 声明。
+- 组合子按结构化方法分发（不强制 implements）：`fmap(f, box) = box.map(f)`、`ap(mf, mv) = mf.ap(mv)`、`bind(m, f) = m.bind(f)`、`pure(Cls, v) = Cls.pure(v)` 回退 `Cls(v)`、`Monad.then_(m, f) = m.then(f)`。
+- **`then_` 不是全局内置名**，必须写 `Monad.then_`；`then_` 走 `then` 方法而非 `bind`。
 
-## 已知边界
-- 块表达式不能写在括号子表达式里；`v-for` 与 `v-if` 同节点时 v-for 先展开（v-if 可引用循环变量）。
-- 组件暂无 props 机制（数据经 `setup` 闭包或全局 ref 传递）；同 tag 组件在同一 app 内共享 setup 绑定。
-- `next_tick()` 为占位（同步刷新模型）。
+### extension / extension type
+- `extension [type] Foo:`：语句起始上下文关键字，块内只支持 `def`、计算属性 `get`/`set`、下标（不支持新增存储字段）；用户类写入 `cls->methods` 与 `extMethods`，内建类只写扩展槽；多次扩展时**后定义覆盖先定义**（区别于 `extend` 的冲突拒绝）。
+- `extension type Name = T`：生成独立运行时类，含 `__unwrap` / `__init__(self, value)`（幂等解包）/ `unwrap()` / `__str__` / `__repr__`；算术 `+ - * / % ** //` 与反向运算结果重新包装，`== != < <= > >=` 比较底层值不包装；可继续 `extension Name:`；`isinstance` 与 `type X = T` 别名严格区分。
+- 一元 `-` 不走 dunder：`Meters(-m.value)`；`str(obj)` 不回调 `__str__`：用 `.value` 或 `obj.__str__()`。
 
-## 示例
-- [`example/language/34_expressive_forms.x`](../../example/language/34_expressive_forms.x)（块表达式 / 后缀修饰符 / 管道 / 计算属性 / 观察器 / 下标 / by 委托 / UFCS / 类型类 / extension 块与新类型 / 函数类型注解）
+### Vue 响应式原语（`app` 内核模块）
+- `import class app.*`：通配导入全部公开符号（跳过 `_` 开头），含函数与类。
+- `ref(v)` 读 `.value` 追踪、写触发；`reactive(dict)` 键级追踪，点号/下标等价；`computed(fn)` 惰性 + 脏级联；`is_ref(v)` 判断响应值。
+- `watch(src, cb)` **只支持 ref / computed**（cb 收 `(new, old)`），`watch_effect(fn)` 立即执行并自动追踪依赖；二者都返回 `stop()` 取消订阅。
+- `define_model(init)` / `defineModel(init)` 返回带 `is_model` 标记的 ref，专供组件 `v-model` 双向 wire（初值取父目标当前值、写回前值相等短路、同对只 wire 一次）。
+- `create_app({"setup": fn, "template": str, "components": {...}})`：`setup` 须为**具名函数或 lambda**（字典内不支持 `def():` 内联），只执行一次并按组件 tag 缓存；`app.mount("#")` 返回根 VNode，`app.html` / `app.tree` / `app.force_update()`；`h(tag, props, children)`；`VNode.fire(event, ...)` 同步派发并刷新视图；`next_tick()` 占位。
+- 模板：`{{ expr }}` 插值（HTML 转义）、`:attr` / `v-bind:attr`、`@evt` / `v-on:evt`（exec 模式，允许赋值）、`v-bind="obj"` 对象展开、`v-if`、`v-for="x in xs"` / `"(i, item) in xs"` / `"(k, v) in dict"`、`v-model`、组件标签、`<!-- -->` 注释、自闭合标签；void 标签 `input` / `br` / `img` / `hr`；`on_*` 不进 HTML。
+
+## 语言边界矩阵（必读）
+
+| 场景 | 错误写法 | 正确写法 | 原因 |
+|---|---|---|---|
+| `when` 表达式分支 | `when x: 1: "a"` | `when x: case 1: "a"` | 分支必须 `case` 前缀 |
+| 管道调用目标 | `nums \|> sum()` | `nums \|> sum` | Call 追加尾参 → `sum()(nums)` |
+| 管道参数顺序 | `x \|> add(10)` 期望 `add(x,10)` | `x \|> (_ + 10)` | x 是最后位置参数 |
+| 字典内 setup | `"setup": def(): return {...}` | `"setup": make` | 字典值不支持内联 `def():` |
+| 模板插值 ref | `{{ title }}` | `{{ title.value }}` | 不自动解包，输出 `<VueRef object>` |
+| 模板三元 | `cond ? a : b` | `a if cond else b` | 模板表达式是 x-lang 语法 |
+| 模板普通 dict | `{{ d.key }}` | `{{ d["key"] }}` | 仅 reactive 代理支持点号 |
+| `v-bind` 目标 | `v-bind="attrs"`（attrs 是 ref） | `v-bind="attrs.value"` | 要求 dict |
+| `v-if` + `v-for` 同节点 | 用 `v-if` 引用循环变量 | 内层元素写 `v-if` | **v-if 先于 v-for 求值** |
+| `watch` 源 | `watch(reactive({...}), cb)` | `watch(ref(...), cb)` | 只支持 ref/computed |
+| reactive 容器变更 | `d.items.append(x)` | `d.items = d.items + [x]` | 键级触发，原地变更不通知 |
+| 事件闭包 | 复用旧 VNode 的 `fire` | 从当前 `app.tree` 重新查找 | handler 捕获渲染时作用域快照 |
+| 类型类 `then_` | `then_(m, f)` | `Monad.then_(m, f)` | `then_` 非全局内置 |
+| 委托赋值/路径 | `class C() by g()` | `class C(Base) by self.g:` | 只接受 `self.` 路径；setter 不转发 |
+| 包装器构造中写 | `__init__` 直接 `self.x = v` | 先读 `self.x` 或不在构造中写 | 首次读才惰性构造包装器 |
+| 函数类型标注 | 期望检查参数/返回类型 | 仅校验可调用 + arity | 运行时结构化检查 |
+| 块表达式位置 | `(if c: 1 else: 2)` | `x = if c: 1 else: 2` | 括号内缩进块被抑制 |
+| 新类型取负/打印 | `-m` / `str(m)` | `Meters(-m.value)` / `m.value` | 一元 `-` 与 `str()` 不走 dunder |
+
+## 实战配方
+- **规则流水线**：名义新类型 + `Functor` 容器 + `x |> fmap(rule)`（`fmap(f, box)` 需 x 为第 2 参，恰好适配管道）+ 后缀修饰符。
+- **领域模型**：Swift 计算属性/观察器审计 + `@Wrapper` 规范化字段 + `by` 委托格式化/校验（本类方法优先）。
+- **响应式界面**：`setup` 返回扁平绑定字典；状态用 `ref(list)` 整体写回触发；派生用 `computed`；`v-for` 中按稳定业务键（非过滤后索引）回调；组件用 `define_model()` + 父 `v-model` 双向。
+- **排错**：`xen help app` / `pipe` / `extension` / `functype` / `unless`；全局边界见 [15-boundaries](../15-boundaries/SKILL.md) 与 `x-lang/docs/api/LANGUAGE.md` §11.10。
+
+## 示例与实战（全部可运行）
+- [`example/language/34_expressive_forms.x`](../../example/language/34_expressive_forms.x)（语法逐项展示：块表达式 / 后缀 / 管道 / 属性 / 下标 / by / UFCS / 类型类 / extension / 函数类型）
 - [`example/language/35_vue_reactive.x`](../../example/language/35_vue_reactive.x)（ref/computed/reactive/watch/watch_effect + 组件模板 + define_model 双向绑定）
+- [`example/language/36_expressive_patterns.x`](../../example/language/36_expressive_patterns.x)（组合实战：金额新类型 + 属性包装器 + 观察器审计 + by 委托覆盖 + Functor 管道 + 边界演示）
+- [`example/language/37_reactive_todo.x`](../../example/language/37_reactive_todo.x)（Vue 原生 Todo：computed 派生、原生与组件 v-model、v-for 事件作用域快照、watch/stop）
+- [`Practical/cases/14_reactive_editor.x`](../../Practical/cases/14_reactive_editor.x)（综合案例：配置编辑器，联动属性/委托/扩展/类型类/函数类型/app 模板与响应式订阅）
+
+## 参考
+- `x-lang/docs/api/LANGUAGE.md` §11（11.1–11.11，含 11.10 边界速查与 11.11 综合实战）
+- `x-lang/docs/api/STDLIB.md` §38（`app` 模块 API）
+- `x-lang/docs/FEATURES.md` §13

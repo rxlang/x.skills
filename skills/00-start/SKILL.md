@@ -10,7 +10,7 @@
 - `scripts` 中的 `.x` 路径会被 `xen <script名> [参数...]` 直接派发为 `xen run ...`，即 npm 式项目脚本；真正的全局指令用脚本顶层的 `xen_cmd "name" "说明":` + 缩进块注册（任意目录 `xen <name>` 可达），无需 C++ 扩展；C++ 扩展仍可用 `xen cmd register <name> <so>`，两者共用 `$X_HOME/cmds.json`，由 `cmd` 模块与 `xen cmd list|info|remove` 管理。
 - 平台名：`x86_64` `x86` `aarch64` `armv7` + bionic 版 `aarch64-bionic` `armv7-bionic`（Android/Termux）。bionic 与 glibc 的 `.so` 不通用。
 - 内置模块口径：**45 个内置模块名**（43 个顶层 + `os.path` / `urllib.parse` 2 个子模块名），含与 `xen` 一体编译的 `fiso` / `socket` / `openssl`。
-- 语言新特性：属性元表（`@route`/`@inject`/`@serialize`/`@meta`/`@attr`）、编译期卫生宏（`macro`）、扩展方法与 UFCS（`extend Type:` / `x.f(...)`），用法可查 `xen help macro|extend|attr|ufcs|conflict`。
+- 语言新特性：属性元表（`@route`/`@inject`/`@serialize`/`@meta`/`@attr`）、编译期卫生宏（`macro`）、扩展方法与 UFCS（`extend Type:` / `x.f(...)`）、表达式化语法（块 `if`/`when`/`try`、后缀 `unless`/`until`、管道 `|>`、Swift 属性/`by` 委托/`extension` 名义新类型、类型类）与内核 `app` 响应式原语，用法可查 `xen help macro|extend|attr|ufcs|conflict|unless|pipe|extension|functype|app`。排错先查 [15-boundaries](15-boundaries/SKILL.md)。
 - 仓库自身也是标准 xlang 项目：`x.json` 的 `entry` 是 `src/xskills.x`，`src/` 下是 xlang 编写的 CLI。
 
 ## CLI 导航（本仓库）

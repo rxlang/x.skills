@@ -1,14 +1,14 @@
 # x.skills — 面向 AI 的 x-lang 文档 skills
 
-一个**标准 x-lang 项目**，同时是给 AI 看的 x-lang 知识库：结构化 skills 文档 + 覆盖语言全部特性的可运行示例（含属性元表、卫生宏、extend/UFCS） + 真实工程实战（含用 socket 写的 HTTP 服务器、fiso 跨进程通信、高级特性实战，以及纯 x-lang 编写的 Vue 3 编译器 vjs）。
+一个**标准 x-lang 项目**，同时是给 AI 看的 x-lang 知识库：结构化 skills 文档（00–15，含语言边界与排错手册）+ 覆盖语言全部特性的可运行示例（含属性元表、卫生宏、extend/UFCS、表达式化语法与 Vue 原生响应式原语） + 真实工程实战（含用 socket 写的 HTTP 服务器、fiso 跨进程通信、高级特性实战、14 个独立案例，以及纯 x-lang 编写的 Vue 3 编译器 vjs）。
 
 ## 目录
 
 | 目录 | 用途 |
 |---|---|
-| [`skills/`](skills/README.md) | 面向 AI 的分模块 skill 主体（00–13），引用 `example/` 与 `Practical/` |
-| [`example/`](example/README.md) | 语言特性（33）、算法（13）、标准库（19）、内置原生库 fiso/openssl/socket（8），共 73 个可运行示例 |
-| [`Practical/`](Practical/README.md) | 实战工程：`socket-server`、`fiso-ipc`、`advanced-features`、`vjs`，以及 `cases/` 13 个独立实战案例 |
+| [`skills/`](skills/README.md) | 面向 AI 的分模块 skill 主体（00–15），引用 `example/` 与 `Practical/` |
+| [`example/`](example/README.md) | 语言特性（37）、算法（13）、标准库（19）、内置原生库 fiso/openssl/socket（8），共 77 个可运行示例 |
+| [`Practical/`](Practical/README.md) | 实战工程：`socket-server`、`fiso-ipc`、`advanced-features`、`vjs`，以及 `cases/` 14 个独立实战案例 |
 | [`src/`](src/) | xlang 编写的 CLI：全局搜索、目录导航、引用校验、索引生成、统计、运行示例；`xs_cmd.x` 用原生 `xen_cmd` 注册全局指令 |
 | [`x.json`](x.json) | 标准 xlang 项目清单（`scripts` 提供 `xen setup` 及 `xen skills` / `xen search` 等快捷入口） |
 
