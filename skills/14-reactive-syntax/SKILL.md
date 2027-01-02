@@ -117,7 +117,7 @@
 - **领域模型**：Swift 计算属性/观察器审计 + `@Wrapper` 规范化字段 + `by` 委托格式化/校验（本类 → 基类链 → 委托对象）。
 - **响应式界面**：`setup` 返回扁平绑定字典；状态用 `ref(list)` 整体写回触发；派生用 `computed`；`v-for` 中按稳定业务键（非过滤后索引）回调；组件用 `define_model()` + 父 `v-model` 双向。
 - **跨 .x 共享状态**：模块缓存是单 VM 内单例，把 `ref` / `computed` / `create_app` 实例放模块顶层，其它文件 `import` 拿到的就是同一对象——状态总线、发布订阅、增量引擎、依赖图、IR 树、插件注册顺序都能用普通导入导出搭出来，不生成 HTML、不碰前端。完整十例见 [`Practical/app-state-bus/tricks/`](../../Practical/app-state-bus/tricks/README.md)。
-- **排错**：`xen help app` / `pipe` / `extension` / `functype` / `unless`；全局边界见 [15-boundaries](../15-boundaries/SKILL.md) 与 `x-lang/docs/api/LANGUAGE.md` §11.10。
+- **排错**：`xen help app` / `pipe` / `extension` / `functype` / `unless`；全局边界见 [15-boundaries](../15-boundaries/SKILL.md) 与 `x-lang/docs/api/LANGUAGE.md` §11.10；响应式原语的 16 组现象（通知旧快照、computed 惰性、原地 append 不通知、`__all__` 只管 `from *` 等）每条带最小复现片段与真实输出，见 [`Practical/app-state-bus/边界与现象.md`](../../Practical/app-state-bus/边界与现象.md)。
 
 ## 示例与实战（全部可运行）
 - [`example/language/34_expressive_forms.x`](../../example/language/34_expressive_forms.x)（语法逐项展示：块表达式 / 后缀 / 管道 / 属性 / 下标 / by / UFCS / 类型类 / extension / 函数类型）
@@ -126,7 +126,7 @@
 - [`example/language/37_reactive_todo.x`](../../example/language/37_reactive_todo.x)（Vue 原生 Todo：computed 派生、原生与组件 v-model、v-for 事件作用域快照、watch/stop）
 - [`example/language/38_vue_render_targets.x`](../../example/language/38_vue_render_targets.x)（同一棵 VNode 树渲染成缩进树 / JSON / Markdown / S 表达式 / 事件表 + `h()` 手搓 VNode）
 - [`Practical/cases/14_reactive_editor.x`](../../Practical/cases/14_reactive_editor.x)（综合案例：配置编辑器，联动属性/委托/扩展/类型类/函数类型/app 模板与响应式订阅）
-- [`Practical/app-state-bus/`](../../Practical/app-state-bus/README.md)（响应式原语的十种奇特用法：状态总线 / computed DAG 增量引擎 / 自动落盘 / 模板树当 IR / 事件总线 / 跨文件双向 wire / 能力门控 / 服务注册表 / 状态机守卫 / 组件单例）
+- [`Practical/app-state-bus/`](../../Practical/app-state-bus/README.md)（响应式原语的十种奇特用法：状态总线 / computed DAG 增量引擎 / 自动落盘 / 模板树当 IR / 事件总线 / 跨文件双向 wire / 能力门控 / 服务注册表 / 状态机守卫 / 组件单例；另含 [`min_triggers/`](../../Practical/app-state-bus/min_triggers/README.md) 最小触发片段集与 [`边界与现象.md`](../../Practical/app-state-bus/边界与现象.md)）
 
 ## 参考
 - `x-lang/docs/api/LANGUAGE.md` §11（11.1–11.11，含 11.10 边界速查与 11.11 综合实战）

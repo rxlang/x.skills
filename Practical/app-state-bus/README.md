@@ -14,6 +14,8 @@ x-lang 的**模块缓存是单 VM 内的单例**：把 `ref` / `computed` / `cre
 | --- | --- |
 | [`tricks/`](tricks/) | 响应式原语的十种奇特用法：一次性订阅、computed DAG 增量引擎与时间旅行、无按钮持久化、模板树当 IR、VNode.fire 总线、`define_model` 跨文件双向 wire、`__all__` 能力门控、导入顺序即插件注册顺序、`watch` 当状态机守卫、模块级组件单例 |
 | [`shared-state/`](shared-state/) | 最小可运行版：状态总线 `bus.x` + 订阅 `observer.x` + 序列化 `report.x` + 只写状态的 `main.x` + 身份验证 `identity.x` |
+| [`min_triggers/`](min_triggers/) | 19 个最小触发片段（18 条 + 1 个模块），逐个 `xen run` 复现下面「边界」里的每条现象，输出全部实跑采集 |
+| [`边界与现象.md`](边界与现象.md) | 16 组现象的完整版：最小片段 + 真实输出 + 成因 + 写法，含现象速表与速查表 |
 
 配套单文件示例：同一棵 VNode 树渲染成缩进树 / JSON / Markdown / S 表达式 / 事件表，
 见 [`example/language/38_vue_render_targets.x`](../../example/language/38_vue_render_targets.x)。
@@ -47,6 +49,9 @@ xen run identity.x         # 验证跨文件拿到的是同一对象
 - **单例只在同一个 VM 进程内**：跨进程靠 JSON 文件，不是靠 import。
 - **模块缓存**：重命名/新增模块文件后若遇到「未知模块」，清掉 `_x_/` 再跑。
 - **`VNode.html` 是方法**（`node.html()`），`app.html` 才是字符串属性。
+- **原地 `append` 不通知**：`reactive` / `ref(list)` 键级触发，`d.items.append(x)` 不写键——订阅不响，连 `computed` 手动读都是陈旧缓存；整体写回 `d.items = d.items + [x]` 才触发。
+
+每条边界都有可 `xen run` 的最小片段与真实输出，见 [`边界与现象.md`](边界与现象.md) 与 [`min_triggers/`](min_triggers/)。
 
 ## 与语言其它部分的关系
 
