@@ -18,6 +18,7 @@
 - [11 算法与数据结构示例](skills/11-algorithms/SKILL.md)
 - [12 实战目录导览](skills/12-practicals/SKILL.md)
 - [13 扩展能力：属性元表、卫生宏、扩展方法与 UFCS](skills/13-extensions/SKILL.md)
+- [14 表达式化语法与声明式特性：块表达式、后缀修饰符、管道、Swift 属性/委托/类型类、Vue 响应式原语](skills/14-reactive-syntax/SKILL.md)
 - [x.skills 索引](skills/INDEX.md)
 - [x.skills — 面向 AI 的 x-lang 文档 skills](skills/README.md)
 
@@ -69,6 +70,8 @@
 - `example/language/31_extend_ufcs.x`
 - `example/language/32_context_conflicts.x`
 - `example/language/33_generic_annotations.x`
+- `example/language/34_expressive_forms.x`
+- `example/language/35_vue_reactive.x`
 - `example/native/01_fiso_pipe.x`
 - `example/native/02_fiso_fifo.x`
 - `example/native/03_fiso_shm_sem.x`

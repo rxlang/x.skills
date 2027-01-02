@@ -18,9 +18,10 @@
 | 元编程 | `ast`（`parse`/`dump`/`walk`/`NodeVisitor`/`register_grammar`） `tokenize` |
 | 解析/生成 | `peg`（解析组合子 + 可组合语法：`cut`/`commit`+`label`+`recover`/`parse_report` 错误边界、`grammar`/`compose`/`extend`/`override`/`scoped`+`rule`/`named` 语法一等值、`scope`/`declare`/`resolve`/`symbol` 符号绑定、`indent`/`dedent`/`line` 缩进词法层、左递归+packrat、`state`/`state.update` 增量重解析） `quote`（准引用/codegen） `sourcemap`（Source Map v3） |
 | 框架层 | `cordis` `util.ServiceLoader` `proxy` `buildgraph` / `incremental` `cmd`（全局指令管理） |
+| 响应式 | `app`（**语言内核** Vue 风格响应式原语：`ref`/`reactive`/`computed`/`watch`/`watch_effect`/`define_model`/`create_app`/`h`，组件模板渲染；`import class app.*` 通配导入；详见 [14 reactive-syntax](14-reactive-syntax/SKILL.md)） |
 | 内嵌原生库 | `fiso` `socket` `openssl`（与 `xen` 一体编译，无需 `xen add`，仅位置参数；详见 [10 native-libs](10-native-libs/SKILL.md)） |
 
-合计 45 个内置模块名（43 个顶层 + `os.path`、`urllib.parse` 子模块名）。
+合计 45 个内置模块名（43 个顶层 + `os.path`、`urllib.parse` 子模块名）；`app` 为语言内核响应式模块（随 `import` 按需实例化，不在常规标准库清单计数内）。
 
 ## 关键约定与语言细节
 - `os.path` 既是扁平别名（`os.path_join`）也是子命名空间（`os.path.join`），`import os.path` 同样可用。
