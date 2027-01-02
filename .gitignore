@@ -11,3 +11,9 @@ x.lock.json
 *.tmp
 *.meta
 __pycache__/
+# 实战脚本运行产物（vjs selftest / app-state-bus autosave）
+Practical/vjs/src/_htmltest/
+Practical/vjs/src/index.html
+.vjs-graph.json
+/index.html
+_autosave.json

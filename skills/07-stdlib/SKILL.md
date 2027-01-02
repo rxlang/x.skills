@@ -17,7 +17,7 @@
 | 数据库 | `sql`（内嵌 SQLite 3.49：`open`/`exec`/`query`/`prepare`） `registry`（类 Windows 注册表） |
 | 元编程 | `ast`（`parse`/`dump`/`walk`/`NodeVisitor`/`register_grammar`） `tokenize` |
 | 解析/生成 | `peg`（解析组合子 + 可组合语法：`cut`/`commit`+`label`+`recover`/`parse_report` 错误边界、`grammar`/`compose`/`extend`/`override`/`scoped`+`rule`/`named` 语法一等值、`scope`/`declare`/`resolve`/`symbol` 符号绑定、`indent`/`dedent`/`line` 缩进词法层、左递归+packrat、`state`/`state.update` 增量重解析） `quote`（准引用/codegen） `sourcemap`（Source Map v3） |
-| 框架层 | `cordis` `util.ServiceLoader` `proxy` `buildgraph` / `incremental` `cmd`（全局指令管理） |
+| 框架层 | `cordis` `util`（含 `util.ServiceLoader`） `proxy` `buildgraph` / `incremental` `cmd`（全局指令管理） |
 | 响应式 | `app`（**语言内核** Vue 风格响应式原语：`ref`/`reactive`/`computed`/`watch`/`watch_effect`/`define_model`/`create_app`/`h`，组件模板渲染；`import class app.*` 通配导入；详见 [14 reactive-syntax](14-reactive-syntax/SKILL.md)） |
 | 内嵌原生库 | `fiso` `socket` `openssl`（与 `xen` 一体编译，无需 `xen add`，仅位置参数；详见 [10 native-libs](10-native-libs/SKILL.md)） |
 

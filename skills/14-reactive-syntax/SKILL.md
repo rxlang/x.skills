@@ -58,8 +58,9 @@
 
 ### 类委托 `by`
 - 语法顺序：`class Name([基类...]) [implements I1, I2] [by self.<path>]:`；`by` 后只能 `self.field` / `self.a.b`，脱糖为类属性 `__delegate__ = ["field", ...]`。
-- 读取顺序：真实成员（跳过接口 stub）→ `__get_<name>` → `__delegate__` 路径转发 → 全链回退（含接口默认实现）；本类方法优先。
+- 读取顺序：真实成员（**本类 → 基类链**，跳过接口 stub）→ `__get_<name>` → `__delegate__` 路径转发 → 全链回退（含接口默认实现）；**基类链优先于委托对象**（基类有同名方法时不转发委托）。
 - **setter 不转发**，委托仅作用读取与方法调用；委托方法中的 `self` 是**委托对象本身**。
+- `implements` 后的名字必须是**已定义的 interface**（写 class 名会报「未找到接口 'X'（需先定义 interface X）」）；`by` 委托可与 `implements` 同时出现，顺序为 `class Name([基类...]) [implements I1, I2] [by self.<路径>]:`。
 - 委托路径解析禁止再进入委托（避免委托字段未初始化时自引用递归），故不展开委托对象自身的链式 `by`。
 
 ### UFCS 与函数类型注解
@@ -113,8 +114,9 @@
 
 ## 实战配方
 - **规则流水线**：名义新类型 + `Functor` 容器 + `x |> fmap(rule)`（`fmap(f, box)` 需 x 为第 2 参，恰好适配管道）+ 后缀修饰符。
-- **领域模型**：Swift 计算属性/观察器审计 + `@Wrapper` 规范化字段 + `by` 委托格式化/校验（本类方法优先）。
+- **领域模型**：Swift 计算属性/观察器审计 + `@Wrapper` 规范化字段 + `by` 委托格式化/校验（本类 → 基类链 → 委托对象）。
 - **响应式界面**：`setup` 返回扁平绑定字典；状态用 `ref(list)` 整体写回触发；派生用 `computed`；`v-for` 中按稳定业务键（非过滤后索引）回调；组件用 `define_model()` + 父 `v-model` 双向。
+- **跨 .x 共享状态**：模块缓存是单 VM 内单例，把 `ref` / `computed` / `create_app` 实例放模块顶层，其它文件 `import` 拿到的就是同一对象——状态总线、发布订阅、增量引擎、依赖图、IR 树、插件注册顺序都能用普通导入导出搭出来，不生成 HTML、不碰前端。完整十例见 [`Practical/app-state-bus/tricks/`](../../Practical/app-state-bus/tricks/README.md)。
 - **排错**：`xen help app` / `pipe` / `extension` / `functype` / `unless`；全局边界见 [15-boundaries](../15-boundaries/SKILL.md) 与 `x-lang/docs/api/LANGUAGE.md` §11.10。
 
 ## 示例与实战（全部可运行）
@@ -122,7 +124,9 @@
 - [`example/language/35_vue_reactive.x`](../../example/language/35_vue_reactive.x)（ref/computed/reactive/watch/watch_effect + 组件模板 + define_model 双向绑定）
 - [`example/language/36_expressive_patterns.x`](../../example/language/36_expressive_patterns.x)（组合实战：金额新类型 + 属性包装器 + 观察器审计 + by 委托覆盖 + Functor 管道 + 边界演示）
 - [`example/language/37_reactive_todo.x`](../../example/language/37_reactive_todo.x)（Vue 原生 Todo：computed 派生、原生与组件 v-model、v-for 事件作用域快照、watch/stop）
+- [`example/language/38_vue_render_targets.x`](../../example/language/38_vue_render_targets.x)（同一棵 VNode 树渲染成缩进树 / JSON / Markdown / S 表达式 / 事件表 + `h()` 手搓 VNode）
 - [`Practical/cases/14_reactive_editor.x`](../../Practical/cases/14_reactive_editor.x)（综合案例：配置编辑器，联动属性/委托/扩展/类型类/函数类型/app 模板与响应式订阅）
+- [`Practical/app-state-bus/`](../../Practical/app-state-bus/README.md)（响应式原语的十种奇特用法：状态总线 / computed DAG 增量引擎 / 自动落盘 / 模板树当 IR / 事件总线 / 跨文件双向 wire / 能力门控 / 服务注册表 / 状态机守卫 / 组件单例）
 
 ## 参考
 - `x-lang/docs/api/LANGUAGE.md` §11（11.1–11.11，含 11.10 边界速查与 11.11 综合实战）

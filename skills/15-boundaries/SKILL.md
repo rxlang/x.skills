@@ -25,6 +25,7 @@
 | `编译错误: 装饰/类体内 ...` 或字典内 `def():` 报 `期望 '}'` | 字典值中不支持内联 `def(): ...` | 用顶层具名函数或 `lambda` 作为 `setup` / 回调 |
 | `by 后只能是 self.字段 路径` | `by` 只接受 `self.field` / `self.a.b` | 把委托实例挂到 `self.<字段>`，写 `class C(Base) by self.g:` |
 | 给委托对象属性赋值无效 | `by` 委托只作用读取与方法调用，setter 不转发 | 在本类显式定义 `__set_<name>` 或直接操作委托字段 |
+| `by` 委托的方法没被调用 | 读取顺序是**本类 → 基类链 → 委托对象**，基类有同名方法时**不转发**委托 | 去掉基类的同名方法，或在本类显式定义该方法覆盖 |
 | `extension` 块报「不支持新增存储字段」 | `extension` 只接受 `def`、计算属性、下标 | 存储字段写在原类中；扩展用计算属性派生 |
 | `编译期展开冲突` / `扩展方法冲突` | `macro` 递归、元表键冲突、`extend` 覆盖同名方法或重复注册 | 换名或改用 `extension`（后定义覆盖先定义） |
 | `UnboundLocalError` | 读了未赋值局部变量（含分支未覆盖 / `del` 后） | 先初始化；`del` 之后不可再读同名局部 |
@@ -48,7 +49,7 @@
 ### 类、接口与方法扩展
 - 继承只按**直接基类**查找，不做 C3 线性化；多继承同名方法需 `Base.method(self, ...)`。
 - 参数属性 `private` / `public` / `readonly` 中，`readonly` 是声明性语义，**当前不强制拦截赋值**。
-- `interface` + `implements` 做编译期方法齐全检查；括号基类 `class C(I):` 只建立继承与反射元数据。`by self.g` 放行检查。
+- `interface` + `implements` 做编译期方法齐全检查；括号基类 `class C(I):` 只建立继承与反射元数据。`by self.g` 放行检查。`implements` 后必须是已定义的 interface（写 class 名报「未找到接口 'X'」）。
 - `extend Type:` 按类型 id 注册到方法槽，禁止覆盖已有方法；`extension Foo:` 写入类方法表（含计算属性/下标），后定义覆盖先定义；`UFCS` 只回退到**模块顶层**同名函数，方法槽始终优先，`*args` 展开保持普通派发。
 - 属性元表键不得用 `__x__` 内建特殊名；同一目标重复声明同一键报 `编译期展开冲突`。
 - 宏是 AST → AST 编译期展开，禁止直接/间接递归，深度上限 16，不支持循环/条件生成代码，宏自身无运行时绑定。
@@ -65,6 +66,13 @@
 - `ref.value` 追踪/触发；`reactive` 键级追踪（点号/下标等价，原地容器变更不通知）；`computed` 惰性 + 脏级联。
 - `watch` 仅 ref/computed；`watch_effect` 自动追踪；均返回 `stop()`；`define_model()` 供组件 `v-model` 双向 wire（父目标须 ref/computed，子 setup 须有 `is_model` ref）。
 - 模板：x-lang 表达式语法（`a if c else b`）、普通 dict 用下标、ref 写 `.value`、`v-bind` 要 dict、同节点 `v-if` 先于 `v-for`、`@evt` 闭包捕获渲染时作用域快照；组件无 props 机制、同 tag 共享 setup 绑定缓存；多行模板串需显式 `+` 拼接；`next_tick()` 占位。
+- **`computed` 的 `watch` 通知早于重算**：回调 `(nv, ov)` 拿到的是**旧快照**（同一进程里出现 `14 -> 14`），要新值就在回调里显式读 `.value`。
+- **`computed` 首次被读 `.value` 才建立依赖**：没读过就 `watch` 等于没订阅——先读一次再注册。
+- **菱形依赖会多次通知**：`d` 依赖 `b`、`c`，`c` 又依赖 `b`，写一次源会让 `d` 连走 4 次；落地副作用要去重或幂等。
+- **回调里写同源会让 `ov`/`nv` 错位**：用 `state.value` 加自维护的 `last` 为准，回滚靠自维护标志挡嵌套通知。
+- **回调同步执行在写操作的调用栈里**：落盘、自注销都发生在这次写里，慢回调会拖慢写的一方。
+- **`VNode.html` 是方法**（`node.html()`），`app.html` 才是字符串属性；`VNode` 的字段是 `tag` / `props` / `children`。
+- **`__all__` 只管 `from *`**：`import mod` 后 `mod._secret` 照样可见，不能当访问控制层。
 
 ### 命令、包与平台
 - 工具链命令是 `xen`，源码后缀 `.x`，IR 缓存落在 `_x_/`；文档检索用 `xen skills search`（`xen search` 是包检索）。
